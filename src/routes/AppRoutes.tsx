@@ -8,7 +8,8 @@ import CustomersPage from "@/features/customers/pages/CustomersPage";
 import InventoryPage from "@/features/inventory/pages/InventoryPage";
 import SettingsPage from "@/features/settings/pages/SettingsPage";
 import LoginPage from "@/features/auth/pages/LoginPage";
-
+// import ApiPlaygroundPage from "@/features/dev/pages/ApiPlaygroundPage";
+import ApiPlaygroundPage from "@/features/dev/pages/ApiPlaygroundPage";
 export default function AppRoutes() {
   return (
     <Routes>
@@ -35,6 +36,7 @@ export default function AppRoutes() {
       </Route>
 
       <Route path="login" element={<LoginPage />} />
+      <Route path="dev/api" element={<ApiPlaygroundPage />} />
     </Routes>
   );
 }

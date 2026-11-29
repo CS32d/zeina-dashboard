@@ -14,5 +14,14 @@ export default defineConfig({
         new URL("./src", import.meta.url)
       ),
     },
+  }, 
+   server: {
+    proxy: {
+      "/api": {
+        target: "https://event-decoration-rental-production.up.railway.app",
+        changeOrigin: true,
+        secure: true,
+      },
+    },
   },
 });
