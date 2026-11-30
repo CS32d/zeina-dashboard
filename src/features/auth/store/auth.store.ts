@@ -1,16 +1,17 @@
 import { create } from "zustand";
-import type { AuthTokens } from "../types/auth.types";
+import type { AuthTokens } from "@/types/auth.types";
+import type { User } from "@/types/users.types";
 
 interface AuthState {
   accessToken: string | null;
   refreshToken: string | null;
-  user: unknown;
+  user: User | null;
   isAuthenticated: boolean;
   sessionVersion: number;
 
-  setSession: (tokens: AuthTokens, user: unknown) => void;
+  setSession: (tokens: AuthTokens, user: User) => void;
   setTokens: (tokens: AuthTokens) => void;
-  setUser: (user: unknown) => void;
+  setUser: (user: User | null) => void;
   clearSession: () => void;
 }
 

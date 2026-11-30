@@ -1,7 +1,16 @@
+export interface PageMeta {
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
+}
+
 export interface ApiResponse<T> {
-  success: true;
+  success: boolean;
   data: T;
-  meta?: unknown;
+  meta?: PageMeta;
 }
 
 export interface ApiErrorResponse {
@@ -12,3 +21,5 @@ export interface ApiErrorResponse {
   timestamp: string;
   path: string;
 }
+
+export type Role = "ADMIN" | "EMPLOYEE" | "CUSTOMER";

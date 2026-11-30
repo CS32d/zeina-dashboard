@@ -6,7 +6,13 @@ async function bootstrap() {
     const { worker } = await import("./mocks/browser");
 
     await worker.start({
-      onUnhandledRequest: "bypass",
+      onUnhandledRequest(request, print) {
+        const path = new URL(request.url).pathname;
+
+        if (path === "/api" || path.startsWith("/api/")) {
+          print.error();
+        }
+      },
     });
   }
 
