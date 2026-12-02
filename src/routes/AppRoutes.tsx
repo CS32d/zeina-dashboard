@@ -3,6 +3,7 @@ import { Link, Route, Routes } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
 
 import DashboardLayout from "@/layouts/DashboardLayout";
+import VerificationPage from "@/features/verification/pages/VerificationPage";
 import OverviewPage from "@/features/overview/pages/OverviewPage";
 import BookingsPage from "@/features/bookings/pages/BookingsPage";
 import ThemesPage from "@/features/themes/pages/ThemesPage";
@@ -36,6 +37,7 @@ export default function AppRoutes() {
           <Route path="themes" element={<ThemesPage />} />
           <Route path="inventory" element={<InventoryPage />} />
           <Route path="settings" element={<SettingsPage />} />
+          <Route path="verification" element={<VerificationPage />} />
 
           <Route element={<ProtectedRoute allowedRoles={["ADMIN"]} />}>
             <Route path="customers" element={<CustomersPage />} />
