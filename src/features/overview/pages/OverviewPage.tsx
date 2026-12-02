@@ -1,32 +1,43 @@
-import { LayoutDashboard } from "lucide-react";
-import { motion } from "motion/react";
+import { Link } from "react-router";
+import { CalendarHeart, Package, Shapes, ShieldCheck, Users } from "lucide-react";
+import { useAuth } from "@/features/auth/hooks/useAuth";
+
+const SECTIONS = [
+  { to: "/event-types", label: "أنواع المناسبات", hint: "إضافة المناسبات وتفعيلها", icon: CalendarHeart },
+  { to: "/items", label: "قطع الديكور", hint: "المخزون والأسعار والصيانة", icon: Shapes },
+  { to: "/packages", label: "الباقات", hint: "باقات الديكور ومحتوياتها", icon: Package },
+  { to: "/verification", label: "طلبات التوثيق", hint: "مراجعة هويات العملاء", icon: ShieldCheck },
+  { to: "/users", label: "المستخدمون", hint: "الحسابات والموظفون", icon: Users, adminOnly: true },
+];
 
 export default function OverviewPage() {
+  const { user } = useAuth();
+  const sections = SECTIONS.filter((s) => !s.adminOnly || user?.role === "ADMIN");
+
   return (
-    <section className="flex min-h-dvh items-center justify-center bg-gray-50 p-6">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="flex flex-col items-center gap-4 text-center"
-      >
-        <LayoutDashboard
-          className="size-16 text-indigo-600"
-          aria-hidden="true"
-        />
+    <div className="flex flex-col gap-8">
+      <div>
+        <h1 className="font-display text-4xl font-bold sm:text-5xl">أهلاً {user?.name ?? ""}</h1>
+        <p className="mt-2 text-muted">اختر قسماً لإدارته.</p>
+      </div>
 
-        <h1 className="text-4xl font-bold text-gray-900">
-          Zeina Dashboard
-        </h1>
-
-        <p className="text-gray-500">
-          Admin dashboard foundation is ready!
-        </p>
-
-        <span className="rounded-full bg-green-100 px-4 py-2 text-green-700">
-          Ready for development
-        </span>
-      </motion.div>
-    </section>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {sections.map(({ to, label, hint, icon: Icon }) => (
+          <Link
+            key={to}
+            to={to}
+            className="group flex items-center gap-4 rounded-card border border-line bg-white p-5 shadow-card transition-transform hover:-translate-y-0.5 hover:border-brand"
+          >
+            <span className="flex size-12 items-center justify-center rounded-2xl bg-brand text-white">
+              <Icon className="size-6" aria-hidden="true" />
+            </span>
+            <span>
+              <span className="block font-display text-xl font-bold group-hover:text-brand">{label}</span>
+              <span className="block text-sm text-muted">{hint}</span>
+            </span>
+          </Link>
+        ))}
+      </div>
+    </div>
   );
 }
