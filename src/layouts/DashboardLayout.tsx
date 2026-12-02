@@ -1,41 +1,23 @@
-import { Link, Outlet } from "react-router";
-import { LogOut } from "lucide-react";
-import { useAuth } from "@/features/auth/hooks/useAuth";
+import { Outlet } from "react-router";
+import DashboardFooter from "@/components/common/DashboardFooter";
+import DashboardNavbar from "@/components/common/DashboardNavbar";
+import FloralDecor from "@/components/common/FloralDecor";
 
+/**
+ * Shell for every protected page: floral background, top navigation
+ * (replaces the old plain header), page content, maroon footer.
+ */
 export default function DashboardLayout() {
-  const { logout, isLoggingOut, user } = useAuth();
-
   return (
-    <div className="flex min-h-dvh">
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center justify-between border-b p-4">
-          <h1 className="font-bold">Zeina Dashboard</h1>
+    <div className="relative flex min-h-dvh flex-col overflow-x-clip bg-cream">
+      <FloralDecor />
+      <DashboardNavbar />
 
-          <div className="flex items-center gap-4">
-            <Link
-              to="/verification"
-              className="rounded-lg border px-4 py-2 text-sm font-semibold text-[#702D43] hover:bg-stone-50"
-            >
-              توثيق الهوية
-            </Link>
+      <main className="relative z-10 mx-auto w-full max-w-[1368px] flex-1 px-4 pb-8 pt-10 sm:px-8">
+        <Outlet />
+      </main>
 
-            <span>{user?.role}</span>
-
-            <button
-              disabled={isLoggingOut}
-              onClick={() => void logout().catch(() => undefined)}
-              className="flex items-center gap-2 rounded-lg border px-4 py-2 disabled:opacity-50"
-            >
-              <LogOut size={18} />
-              {isLoggingOut ? "Signing out..." : "Logout"}
-            </button>
-          </div>
-        </header>
-
-        <main className="flex-1">
-          <Outlet />
-        </main>
-      </div>
+      <DashboardFooter />
     </div>
   );
 }
