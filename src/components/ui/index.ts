@@ -15,6 +15,7 @@ export { default as Modal } from "./Modal";
 export { default as PageHeader } from "./PageHeader";
 export { default as Pagination } from "./Pagination";
 export { default as Select } from "./Select";
+export { default as SegmentedTabs } from "./SegmentedTabs";
 export { default as Spinner } from "./Spinner";
 export { default as StatusBadge } from "./StatusBadge";
 export { default as SuccessDialog } from "./SuccessDialog";
