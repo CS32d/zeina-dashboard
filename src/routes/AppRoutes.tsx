@@ -11,6 +11,13 @@ import CustomersPage from "@/features/customers/pages/CustomersPage";
 import InventoryPage from "@/features/inventory/pages/InventoryPage";
 import SettingsPage from "@/features/settings/pages/SettingsPage";
 import LoginPage from "@/features/auth/pages/LoginPage";
+import EventTypesPage from "@/features/event-types/pages/EventTypesPage";
+import ItemsPage from "@/features/items/pages/ItemsPage";
+import ItemDetailsPage from "@/features/items/pages/ItemDetailsPage";
+import PackagesPage from "@/features/packages/pages/PackagesPage";
+import PackageDetailsPage from "@/features/packages/pages/PackageDetailsPage";
+import UsersPage from "@/features/users/pages/UsersPage";
+import UserDetailsPage from "@/features/users/pages/UserDetailsPage";
 
 import { ProtectedRoute } from "@/features/auth/components/ProtectedRoute";
 import { useAuthStore } from "@/features/auth/store/auth.store";
@@ -38,9 +45,16 @@ export default function AppRoutes() {
           <Route path="inventory" element={<InventoryPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="verification" element={<VerificationPage />} />
+          <Route path="event-types" element={<EventTypesPage />} />
+          <Route path="items" element={<ItemsPage />} />
+          <Route path="items/:id" element={<ItemDetailsPage />} />
+          <Route path="packages" element={<PackagesPage />} />
+          <Route path="packages/:id" element={<PackageDetailsPage />} />
 
           <Route element={<ProtectedRoute allowedRoles={["ADMIN"]} />}>
             <Route path="customers" element={<CustomersPage />} />
+            <Route path="users" element={<UsersPage />} />
+            <Route path="users/:id" element={<UserDetailsPage />} />
           </Route>
 
           <Route

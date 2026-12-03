@@ -1,20 +1,80 @@
 @import "tailwindcss";
 
-html {
-  scroll-behavior: smooth;
+/*
+ * Events Box dashboard design system.
+ * Tokens come from the Figma export: colors, Aref Ruqaa / Almarai / Cairo.
+ * Use them through Tailwind classes: bg-brand, text-ink, font-display, ...
+ */
+@theme {
+  --color-brand: #702d43;
+  --color-brand-dark: #65293c;
+  --color-brand-soft: #f1eaec;
+  --color-brand-line: #d9a9b6;
+  --color-cream: #faf7f2;
+  --color-sand: #e8dccf;
+  --color-taupe: #b8a498;
+  --color-gold: #b99a68;
+  --color-ink: #101828;
+  --color-muted: #6b7280;
+  --color-line: #e4dddf;
+  --color-success: #5b8a67;
+  --color-success-soft: #e3efe6;
+  --color-danger: #c0392b;
+  --color-danger-soft: #f6d9d5;
+  --color-rose: #e8a0a0;
+
+  --font-display: "Aref Ruqaa", "Cairo", serif;
+  --font-body: "Almarai", "Cairo", system-ui, sans-serif;
+  --font-ui: "Cairo", "Almarai", system-ui, sans-serif;
+
+  --shadow-card: 0 4px 6px rgb(0 0 0 / 0.1);
+  --shadow-soft: 0 10px 30px rgb(112 45 67 / 0.12);
+
+  --radius-card: 12px;
 }
 
-body {
-  min-width: 320px;
-  min-height: 100vh;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
 }
 
-button:not(:disabled) {
-  cursor: pointer;
+@layer utilities {
+  /* Logical helper: numbers and emails stay left-to-right inside RTL text. */
+  .ltr-text {
+    direction: ltr;
+    unicode-bidi: plaintext;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
