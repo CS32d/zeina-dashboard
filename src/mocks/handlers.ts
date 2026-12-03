@@ -32,10 +32,35 @@ const users = [
 
 type MockUser = (typeof users)[number];
 
-let session: {
+type MockSession = {
   user: MockUser;
   tokens: AuthTokens;
-} | null = null;
+};
+
+const MOCK_SESSION_KEY = "zeina.mock.session";
+
+// Mock server state is lost on reload; keep it in sessionStorage so refresh-token
+// restore can be tested the same way as with the real backend.
+function loadMockSession(): MockSession | null {
+  try {
+    const raw = window.sessionStorage.getItem(MOCK_SESSION_KEY);
+    return raw ? (JSON.parse(raw) as MockSession) : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveMockSession(next: MockSession | null) {
+  session = next;
+  try {
+    if (next) window.sessionStorage.setItem(MOCK_SESSION_KEY, JSON.stringify(next));
+    else window.sessionStorage.removeItem(MOCK_SESSION_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
+let session: MockSession | null = loadMockSession();
 
 function createTokens(): AuthTokens {
   return {
@@ -426,14 +451,12 @@ export const handlers = [
       return unauthorized("Invalid credentials");
     }
 
-    session = {
-      user,
-      tokens: createTokens(),
-    };
+    const tokens = createTokens();
+    saveMockSession({ user, tokens });
 
     return HttpResponse.json({
       success: true,
-      data: session.tokens,
+      data: tokens,
     });
   }),
 
@@ -458,11 +481,13 @@ export const handlers = [
       return unauthorized("Invalid refresh token");
     }
 
-    session.tokens = createTokens();
+    // Like the real backend: each refresh token works once.
+    const tokens = createTokens();
+    saveMockSession({ ...session, tokens });
 
     return HttpResponse.json({
       success: true,
-      data: session.tokens,
+      data: tokens,
     });
   }),
 
@@ -471,7 +496,7 @@ export const handlers = [
       return unauthorized();
     }
 
-    session = null;
+    saveMockSession(null);
 
     return HttpResponse.json({
       success: true,
