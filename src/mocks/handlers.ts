@@ -245,7 +245,7 @@ function checkStaff(request: Request) {
   return null;
 }
 
-async function createTestImage(id: number) {
+async function createTestImage(id: number, side: string) {
   const canvas = document.createElement("canvas");
   canvas.width = 1000;
   canvas.height = 600;
@@ -267,7 +267,7 @@ async function createTestImage(id: number) {
   ctx.fillText("EVENT BOX", 500, 130);
 
   ctx.font = "bold 42px sans-serif";
-  ctx.fillText("TEST DOCUMENT", 500, 240);
+  ctx.fillText(side === "back" ? "TEST DOCUMENT (BACK)" : "TEST DOCUMENT (FRONT)", 500, 240);
 
   ctx.font = "30px sans-serif";
   ctx.fillText("Request #" + id, 500, 330);
@@ -316,7 +316,7 @@ export const handlers = [
   }),
 
   http.get(
-    "/api/verification/:id/image",
+    "/api/verification/:id/image/:side",
     async ({ request, params }) => {
       const denied = checkStaff(request);
       if (denied) return denied;
@@ -329,8 +329,12 @@ export const handlers = [
         return verificationError(404, "Request not found");
       }
 
+      if (params.side !== "front" && params.side !== "back") {
+        return verificationError(400, "side must be front or back");
+      }
+
       return new HttpResponse(
-        await createTestImage(record.id),
+        await createTestImage(record.id, String(params.side)),
         {
           headers: {
             "Content-Type": "image/png",

@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import { verificationService } from "@/services/verification.service";
-import type { VerificationStatus } from "@/services/verification.service";
+import type { VerificationImageSide, VerificationStatus } from "@/services/verification.service";
 import { ALL_STATUSES } from "@/features/verification/verificationStatus";
 import type { VerificationTab } from "@/features/verification/verificationStatus";
 
@@ -45,18 +45,29 @@ export interface VerificationRecord {
   user: { name: string; email: string; phone?: string | null };
 }
 
+const MAX_PAGES = 20;
+
+/** Reads every page the API reports (meta.hasNextPage); a single page when no meta is sent. */
 async function fetchStatus(status: VerificationStatus, signal?: AbortSignal) {
-  const response = await verificationService.list(status, signal);
-  if (!response.success) throw new Error("Invalid response");
+  const all: VerificationRecord[] = [];
 
-  const records: VerificationRecord[] = isMock
-    ? mockRequestsSchema.parse(response.data)
-    : requestsSchema.parse(response.data);
+  for (let page = 1; page <= MAX_PAGES; page += 1) {
+    const response = await verificationService.list(status, signal, page);
+    if (!response.success) throw new Error("Invalid response");
 
-  if (records.some((record) => record.status !== status)) {
-    throw new Error("Unexpected verification status");
+    const records: VerificationRecord[] = isMock
+      ? mockRequestsSchema.parse(response.data)
+      : requestsSchema.parse(response.data);
+
+    if (records.some((record) => record.status !== status)) {
+      throw new Error("Unexpected verification status");
+    }
+
+    all.push(...records);
+    if (!response.meta?.hasNextPage) break;
   }
-  return records;
+
+  return all;
 }
 
 /** Requests for one status, or all three merged (newest first) for the "الكل" tab. */
@@ -74,10 +85,10 @@ export function useVerifications(tab: VerificationTab, sessionVersion: number) {
   });
 }
 
-export function useVerificationImage(id: number, sessionVersion: number) {
+export function useVerificationImage(id: number, side: VerificationImageSide, sessionVersion: number) {
   return useQuery({
-    queryKey: ["verification-image", sessionVersion, id],
-    queryFn: ({ signal }) => verificationService.getImage(id, signal),
+    queryKey: ["verification-image", sessionVersion, id, side],
+    queryFn: ({ signal }) => verificationService.getImage(id, side, signal),
     retry: false,
     gcTime: 0,
     staleTime: 0,

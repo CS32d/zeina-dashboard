@@ -7,22 +7,25 @@ export type VerificationStatus =
   | "APPROVED"
   | "REJECTED";
 
+export type VerificationImageSide = "front" | "back";
+
 export const verificationService = {
   list(
     status: VerificationStatus = "PENDING",
     signal?: AbortSignal,
+    page = 1,
   ) {
     return unwrap(
       api.get<ApiResponse<unknown>>("/verification", {
-        params: { status },
+        params: page > 1 ? { status, page } : { status },
         signal,
       }),
     );
   },
 
-  async getImage(id: number, signal?: AbortSignal) {
+  async getImage(id: number, side: VerificationImageSide, signal?: AbortSignal) {
     const response = await api.get<Blob>(
-      `/verification/${id}/image`,
+      `/verification/${id}/image/${side}`,
       {
         responseType: "blob",
         timeout: 60_000,

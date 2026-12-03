@@ -36,7 +36,8 @@ export default function ReviewRequestModal({ record, sessionVersion, onClose, on
           </p>
         )}
 
-        <IdentityImagePanel id={record.id} sessionVersion={sessionVersion} />
+        <IdentityImagePanel id={record.id} side="front" sessionVersion={sessionVersion} />
+        <IdentityImagePanel id={record.id} side="back" sessionVersion={sessionVersion} />
 
         {decision.errorMessage && (
           <p role="alert" className="text-center text-sm text-danger">

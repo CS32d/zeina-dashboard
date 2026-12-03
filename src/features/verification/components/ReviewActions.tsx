@@ -64,7 +64,9 @@ export function useReviewDecision({ id, sessionVersion, onReviewed }: Options) {
   const errorMessage = mutation.isError
     ? isAxiosError(mutation.error) && mutation.error.response?.status === 409
       ? "تمت مراجعة هذا الطلب مسبقاً."
-      : "تعذر تأكيد القرار. تحقق من حالة الطلب."
+      : isAxiosError(mutation.error) && mutation.error.response?.status === 400
+        ? "سبب الرفض غير صالح أو قصير جداً."
+        : "تعذر تأكيد القرار. تحقق من حالة الطلب."
     : "";
 
   return {
