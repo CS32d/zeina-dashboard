@@ -1,0 +1,248 @@
+.admin-overview {
+  display: grid;
+  gap: 1.5rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-bottom: 2rem;
+}
+
+.overview-panel {
+  min-width: 0;
+  background: white;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 1.25rem;
+}
+
+.overview-heading {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.overview-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+}
+
+.overview-filter label {
+  display: grid;
+  gap: .4rem;
+  width: min(100%, 250px);
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.overview-filter input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--color-brand);
+  border-radius: 7px;
+  padding: .65rem;
+  background: white;
+}
+
+.overview-button {
+  border-radius: 8px;
+  background: var(--color-brand);
+  color: white;
+  font-weight: 700;
+  padding: .7rem 1.5rem;
+}
+
+.overview-button:hover {
+  background: var(--color-brand-dark);
+}
+
+.overview-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.overview-stat {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  gap: .6rem;
+  min-height: 108px;
+  border: 1px solid var(--color-brand);
+  border-radius: 12px 12px 3px 12px;
+  background: white;
+  padding: 1rem;
+}
+
+.overview-stat strong {
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.overview-stat .overview-revenue-value {
+  background: var(--color-success);
+  color: white;
+  border-radius: 5px;
+  padding: .25rem .8rem;
+  font-size: 1.1rem;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.overview-chart {
+  width: 100%;
+  height: 300px;
+  min-width: 0;
+}
+
+.overview-donut {
+  position: relative;
+  width: 100%;
+  height: 220px;
+}
+
+.overview-donut-total {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.overview-donut-empty {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  min-height: 200px;
+  color: var(--color-muted);
+}
+
+.overview-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem;
+  font-size: .8rem;
+}
+
+.overview-legend > div,
+.overview-breakdown > div {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.overview-legend strong,
+.overview-breakdown strong {
+  margin-inline-start: auto;
+}
+
+.overview-dot {
+  flex-shrink: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.overview-total {
+  background: var(--color-brand);
+  color: white;
+  border-radius: 8px;
+  padding: .75rem;
+  text-align: center;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.overview-breakdown {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  font-size: .9rem;
+}
+
+.overview-top-items {
+  min-width: 0;
+}
+
+.overview-table {
+  width: 100%;
+  min-width: 300px;
+  border-collapse: separate;
+  border-spacing: 0 .45rem;
+  font-size: .9rem;
+  text-align: center;
+}
+
+.overview-table th {
+  background: var(--color-brand-soft);
+  padding: .8rem;
+  font-weight: 700;
+}
+
+.overview-table td {
+  padding: 1rem .5rem;
+  background: white;
+  border-block: 1px solid var(--color-gold);
+}
+
+.overview-table td:first-child {
+  border-inline-start: 1px solid var(--color-gold);
+  border-start-start-radius: 12px;
+  border-end-start-radius: 12px;
+}
+
+.overview-table td:last-child {
+  border-inline-end: 1px solid var(--color-gold);
+  border-start-end-radius: 12px;
+  border-end-end-radius: 12px;
+}
+
+@media (max-width: 1023px) {
+  .overview-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-overview {
+    gap: 1rem;
+  }
+
+  .overview-panel {
+    padding: 1rem;
+  }
+
+  .overview-filter label,
+  .overview-filter button {
+    width: 100%;
+  }
+
+  .overview-stats {
+    gap: .65rem;
+  }
+
+  .overview-stat {
+    padding: .75rem .5rem;
+  }
+
+  .overview-chart {
+    height: 250px;
+  }
+}
