@@ -6,6 +6,7 @@ import DashboardLayout from "@/layouts/DashboardLayout";
 import VerificationPage from "@/features/verification/pages/VerificationPage";
 import OverviewPage from "@/features/overview/pages/OverviewPage";
 import BookingsPage from "@/features/bookings/pages/BookingsPage";
+import BookingDetailsPage from "@/features/bookings/pages/BookingDetailsPage";
 import ThemesPage from "@/features/themes/pages/ThemesPage";
 import CustomersPage from "@/features/customers/pages/CustomersPage";
 import InventoryPage from "@/features/inventory/pages/InventoryPage";
@@ -41,6 +42,7 @@ export default function AppRoutes() {
         <Route element={<DashboardLayout />}>
           <Route index element={<OverviewPage />} />
           <Route path="bookings" element={<BookingsPage />} />
+          <Route path="bookings/:id" element={<BookingDetailsPage />} />
           <Route path="themes" element={<ThemesPage />} />
           <Route path="inventory" element={<InventoryPage />} />
           <Route path="settings" element={<SettingsPage />} />

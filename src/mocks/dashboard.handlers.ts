@@ -127,4 +127,27 @@ export const dashboardHandlers = [
     if (row) row.isActive = false;
     return ok(row);
   }),
+
+  // Bookings: real samples pasted from the live API (GET /bookings, GET /bookings/1).
+  http.get("/api/bookings", () =>
+    HttpResponse.json({
+      success: true,
+      data: [
+        { id: 1, status: "PENDING", startDate: "2026-12-04", endDate: "2026-12-19", fulfillment: "DELIVERY", customer: { id: 8, name: "raed" }, eventType: { id: 1, name: "خفل خطوبة" }, rejectReason: null, total: "2880.00", createdAt: "2026-12-04T01:21:39.318Z" },
+      ],
+      meta: { total: 1, page: 1, limit: 10, totalPages: 1, hasNextPage: false, hasPreviousPage: false },
+    }),
+  ),
+  http.get("/api/bookings/:id", ({ params }) =>
+    HttpResponse.json({
+      success: true,
+      data: {
+        id: Number(params.id), status: "PENDING", startDate: "2026-12-04", endDate: "2026-12-19", address: "Damascus, Mazzeh, Building 5", fulfillment: "DELIVERY",
+        customer: { id: 8, name: "raed" }, eventType: { id: 1, name: "خفل خطوبة" }, rejectReason: null,
+        pricing: { rentalTotal: "2400.00", serviceTotal: "30.00", insurancePercent: "20.00", insuranceAmount: "450.00", heldTotal: "2880.00", cancellationFee: "0.00", lateDays: 0, lateFee: "0.00" },
+        items: [], packages: [{ packageId: 2, name: "باقة خطوبة تجريبية", dailyPrice: "150.00", items: [{ itemId: 1, name: "قوس معدني ذهبي", quantity: 1 }] }],
+        inspections: [], reviewedAt: null, deliveredAt: null, returnedAt: null, cancelledAt: null, createdAt: "2026-12-04T01:21:39.318Z",
+      },
+    }),
+  ),
 ];
