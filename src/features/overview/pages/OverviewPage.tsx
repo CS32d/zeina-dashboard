@@ -1,3 +1,4 @@
+import AdminOverview from "../components/AdminOverview";
 import { Link } from "react-router";
 import { CalendarHeart, Package, Shapes, ShieldCheck, Users } from "lucide-react";
 import { useAuth } from "@/features/auth/hooks/useAuth";
@@ -10,7 +11,7 @@ const SECTIONS = [
   { to: "/users", label: "المستخدمون", hint: "الحسابات والموظفون", icon: Users, adminOnly: true },
 ];
 
-export default function OverviewPage() {
+function OverviewShortcuts() {
   const { user } = useAuth();
   const sections = SECTIONS.filter((s) => !s.adminOnly || user?.role === "ADMIN");
 
@@ -40,4 +41,13 @@ export default function OverviewPage() {
       </div>
     </div>
   );
+}
+
+
+export default function OverviewPage() {
+  const { user } = useAuth();
+
+  return user?.role === "ADMIN"
+    ? <AdminOverview />
+    : <OverviewShortcuts />;
 }
