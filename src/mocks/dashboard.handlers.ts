@@ -152,8 +152,25 @@ export const dashboardHandlers = [
   ),
 
   // Real sample from GET /dashboard/admin?from=2026-12-01&to=2026-12-31.
-  http.get("/api/dashboard/admin", () =>
-    HttpResponse.json({
+  http.get("/api/dashboard/admin", ({ request }) => {
+    // Demo numbers for ranges that start before Nov 2026 (charts with data).
+    if ((new URL(request.url).searchParams.get("from") ?? "") < "2026-11-01") {
+      return HttpResponse.json({
+        success: true,
+        data: {
+          range: { from: "2026-01-01", to: "2026-12-04" },
+          revenue: { total: "3000.00", byType: { RENT_CHARGE: "2000.00", CANCEL_FEE: "300.00", LATE_FEE: "450.00", COMPENSATION: "250.00" } },
+          bookingsByStatus: { PENDING: 15, ACCEPTED: 30, REJECTED: 25, CANCELLED: 30, IN_PROGRESS: 0, RETURNED: 0, COMPLETED: 5 },
+          topItems: [
+            { itemId: 1, name: "قوس معدني ذهبي", quantity: 50 },
+            { itemId: 2, name: "بالونات وورود", quantity: 42 },
+            { itemId: 3, name: "طاولة ضيافة", quantity: 31 },
+          ],
+          newCustomers: 24,
+        },
+      });
+    }
+    return HttpResponse.json({
       success: true,
       data: {
         range: { from: "2026-12-01", to: "2026-12-31" },
@@ -161,6 +178,30 @@ export const dashboardHandlers = [
         bookingsByStatus: { PENDING: 0, ACCEPTED: 1, REJECTED: 0, CANCELLED: 0, IN_PROGRESS: 0, RETURNED: 0, COMPLETED: 0 },
         topItems: [{ itemId: 1, name: "قوس معدني ذهبي", quantity: 1 }],
         newCustomers: 5,
+      },
+    });
+  }),
+
+  // Employee dashboard sample, same shape as swagger/the service schema.
+  http.get("/api/dashboard/employee", () =>
+    HttpResponse.json({
+      success: true,
+      data: {
+        date: "2026-12-04",
+        pendingBookings: 24,
+        deliveriesToday: 12,
+        returnsToday: 3,
+        lateReturns: 3,
+        pendingVerifications: 8,
+        lowStock: {
+          threshold: 5,
+          items: [
+            { itemId: 1, name: "قوس معدني ذهبي", available: 2, usable: 1 },
+            { itemId: 2, name: "بالونات وورود", available: 3, usable: 3 },
+            { itemId: 3, name: "طاولة ضيافة", available: 1, usable: 0 },
+            { itemId: 4, name: "كرسي ملكي", available: 4, usable: 4 },
+          ],
+        },
       },
     }),
   ),

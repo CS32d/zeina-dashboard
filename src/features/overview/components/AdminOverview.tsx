@@ -15,7 +15,7 @@ export default function AdminOverview() {
 
   return (
     <div className="admin-overview" dir="rtl">
-      <h1 className="font-display text-4xl font-bold">
+      <h1 className="fig-title">
         الرئيسية
       </h1>
 
@@ -40,13 +40,6 @@ export default function AdminOverview() {
         </div>
       ) : (
         <>
-          <p className="text-xs text-muted">
-            الفترة: <bdi>{query.data.range.from}</bdi>
-            {" — "}
-            <bdi>{query.data.range.to}</bdi>
-            {query.isFetching && " | جاري التحديث..."}
-          </p>
-
           <OverviewStats data={query.data} />
 
           <div className="overview-grid">

@@ -1,4 +1,4 @@
-import { Wallet, CalendarDays, Users, Layers } from "lucide-react";
+import { Layers, CalendarDays, Users, HandCoins } from "lucide-react";
 import type { AdminDashboard } from "@/types/dashboard.types";
 import StatCard from "./StatCard";
 
@@ -13,18 +13,18 @@ export default function OverviewStats({
   return (
     <div className="overview-stats">
       <StatCard
-        label="إجمالي الإيرادات"
+        label="اجمالي الايرادات"
         value={data.revenue.total}
-        icon={Wallet}
+        icon={HandCoins}
         revenue
       />
       <StatCard
-        label="إجمالي الحجوزات"
+        label="اجمالي الحجوزات"
         value={total}
         icon={CalendarDays}
       />
       <StatCard
-        label="العملاء الجدد"
+        label="المستخدمون الجدد"
         value={data.newCustomers}
         icon={Users}
       />

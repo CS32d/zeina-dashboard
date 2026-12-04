@@ -1,48 +1,69 @@
-import { Link } from "react-router";
 import type { EmployeeDashboard } from "@/types/dashboard.types";
+import { useSort } from "../useSort";
+import SortTh from "../SortTh";
+import { useItemImages } from "../useItemImages";
+import ItemThumb from "../ItemThumb";
+
+type Row = EmployeeDashboard["lowStock"]["items"][number];
 
 export default function LowStockTable({
   stock,
 }: {
   stock: EmployeeDashboard["lowStock"];
 }) {
+  const images = useItemImages();
+  const { sorted, state, toggle } = useSort<Row>(stock.items, {
+    id: (r) => r.itemId,
+    name: (r) => r.name,
+    available: (r) => r.available,
+    usable: (r) => r.usable,
+  });
+  const th = { state, onToggle: toggle };
+
   return (
     <section className="min-w-0">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="fig-section-head">
         <h2 className="overview-heading">
-          قطع الديكور منخفضة المخزون
+          قطع الديكور المنخفضة المخزون
         </h2>
 
         <span className="employee-stock-threshold">
-          حد التنبيه: {stock.threshold}
+          حد التنبيه {stock.threshold} قطعة
         </span>
       </div>
 
       <div className="overflow-x-auto">
-        <table className="overview-table employee-stock-table">
+        <table className="fig-table fig-pill-table">
           <thead>
             <tr>
-              <th>رقم</th>
-              <th>القطعة</th>
-              <th>المتاح</th>
-              <th>القابل للاستخدام</th>
+              <SortTh label="رقم" sortKey="id" {...th} />
+              <SortTh label="القطعة" sortKey="name" {...th} />
+              <SortTh label="المتاح" sortKey="available" {...th} />
+              <SortTh
+                label="القابل للاستخدام"
+                sortKey="usable"
+                {...th}
+              />
             </tr>
           </thead>
 
           <tbody>
-            {stock.items.map((item) => (
+            {sorted.map((item) => (
               <tr key={item.itemId}>
                 <td>{item.itemId}</td>
-                <td className="font-bold">{item.name}</td>
-                <td className="font-bold text-danger">
-                  {item.available}
+                <td>
+                  <span className="fig-item-cell">
+                    <ItemThumb src={images.get(item.itemId)} />
+                    {item.name}
+                  </span>
                 </td>
+                <td>{item.available}</td>
                 <td>{item.usable}</td>
               </tr>
             ))}
 
-            {stock.items.length === 0 && (
-              <tr>
+            {sorted.length === 0 && (
+              <tr className="fig-empty">
                 <td colSpan={4}>
                   لا توجد قطع منخفضة المخزون حالياً
                 </td>
@@ -51,13 +72,6 @@ export default function LowStockTable({
           </tbody>
         </table>
       </div>
-
-      <Link
-        to="/items"
-        className="mt-3 inline-block text-sm font-bold text-brand hover:underline"
-      >
-        إدارة قطع الديكور
-      </Link>
     </section>
   );
 }

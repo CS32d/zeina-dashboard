@@ -11,7 +11,7 @@ export default function EmployeeOverview() {
 
   return (
     <div className="admin-overview employee-overview" dir="rtl">
-      <h1 className="font-display text-4xl font-bold">
+      <h1 className="fig-title">
         الرئيسية
       </h1>
 

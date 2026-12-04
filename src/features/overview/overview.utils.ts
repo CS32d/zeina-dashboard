@@ -2,20 +2,20 @@ export const revenueTypes: Record<string, {
   label: string;
   color: string;
 }> = {
-  RENT_CHARGE: { label: "رسوم التأجير", color: "#5b8a67" },
-  CANCEL_FEE: { label: "رسوم الإلغاء", color: "#e8a0a0" },
-  LATE_FEE: { label: "رسوم التأخير", color: "#d8b569" },
-  COMPENSATION: { label: "التعويضات", color: "#702d43" },
+  RENT_CHARGE: { label: "رسوم تأجير", color: "#618e6b" },
+  CANCEL_FEE: { label: "رسوم إلغاء", color: "#e39598" },
+  LATE_FEE: { label: "رسوم التاخير", color: "#ddb56d" },
+  COMPENSATION: { label: "رسوم التعويضات", color: "#65293c" },
 };
 
 export const bookingStatuses: Record<string, {
   label: string;
   color: string;
 }> = {
-  ACCEPTED: { label: "مقبول", color: "#5b8a67" },
-  PENDING: { label: "قيد الانتظار", color: "#d8b569" },
-  CANCELLED: { label: "ملغى", color: "#b8b8b8" },
-  REJECTED: { label: "مرفوض", color: "#e8a0a0" },
+  ACCEPTED: { label: "مقبول", color: "#618e6b" },
+  PENDING: { label: "قيد الانتظار", color: "#ddb56d" },
+  CANCELLED: { label: "ملغى", color: "#c0bdbe" },
+  REJECTED: { label: "مرفوض", color: "#e39598" },
   IN_PROGRESS: { label: "قيد التنفيذ", color: "#702d43" },
   RETURNED: { label: "تم الإرجاع", color: "#b99a68" },
   COMPLETED: { label: "مكتمل", color: "#365e43" },

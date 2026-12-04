@@ -1,64 +1,79 @@
 import {
-  BarChart, Bar, CartesianGrid, XAxis,
+  AreaChart, Area, CartesianGrid, XAxis,
   YAxis, Tooltip, ResponsiveContainer,
 } from "recharts";
 import { getRevenueRows } from "../overview.utils";
 
+/**
+ * الـAPI يرجع الإيراد حسب النوع فقط (لا توجد سلسلة شهرية)،
+ * لذلك المحور السيني هو أنواع الرسوم بنفس شكل مخطط التصميم.
+ */
 export default function RevenueChart({
   values,
 }: {
   values: Record<string, string>;
 }) {
   const rows = getRevenueRows(values);
-
-  if (rows.every((row) => row.value === 0)) {
-    return (
-      <section className="overview-panel">
-        <h2 className="overview-heading">
-          الإيرادات حسب النوع
-        </h2>
-        <div className="overview-chart grid place-items-center">
-          <div className="text-center text-muted">
-            <p className="text-3xl font-bold text-brand">
-              0.00
-            </p>
-            <p className="mt-3 text-sm">
-              لا توجد إيرادات في هذه الفترة
-            </p>
-          </div>
-        </div>
-      </section>
-    );
-  }
-
+  const empty = rows.every((row) => row.value === 0);
 
   return (
-    <section className="overview-panel">
-      <h2 className="overview-heading">الإيرادات حسب النوع</h2>
+    <section className="fig-card">
+      <h2 className="fig-card-title is-start">الايرادات</h2>
+
       <div className="overview-chart" dir="ltr">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={rows} layout="vertical"
-            margin={{ top: 10, right: 20, left: 5, bottom: 10 }}
+          <AreaChart
+            data={rows}
+            margin={{ top: 16, right: 16, left: 0, bottom: 8 }}
           >
-            <CartesianGrid strokeDasharray="3 3" stroke="#e4dddf" />
-            <XAxis type="number" tick={{ fontSize: 11 }} />
-            <YAxis
-              type="category"
+            <defs>
+              <linearGradient id="revFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#702d43" stopOpacity={0.75} />
+                <stop offset="100%" stopColor="#702d43" stopOpacity={0} />
+              </linearGradient>
+            </defs>
+            <CartesianGrid vertical={false} stroke="#e5e5e5" />
+            <XAxis
               dataKey="label"
-              width={100}
-              tick={{ fontSize: 11 }}
+              tick={{ fontSize: 13, fill: "#666" }}
+              tickLine={false}
+              axisLine={{ stroke: "#d9d9d9" }}
             />
-            <Tooltip />
-            <Bar
+            <YAxis
+              tick={{ fontSize: 13, fill: "#666" }}
+              tickLine={false}
+              axisLine={false}
+              domain={empty ? [0, 10] : [0, "auto"]}
+              width={48}
+            />
+            <Tooltip
+              formatter={(v) => [`$${v}`, "الإيراد"]}
+              contentStyle={{
+                background: "#292d30",
+                color: "white",
+                border: 0,
+                borderRadius: 18,
+                fontSize: 12,
+              }}
+              itemStyle={{ color: "white" }}
+            />
+            <Area
+              type="monotone"
               dataKey="value"
-              name="الإيراد"
-              fill="#702d43"
-              radius={[0, 6, 6, 0]}
+              stroke="#702d43"
+              strokeWidth={3}
+              fill="url(#revFill)"
               isAnimationActive={false}
             />
-          </BarChart>
+          </AreaChart>
         </ResponsiveContainer>
       </div>
+
+      {empty && (
+        <p className="fig-chart-note">
+          لا توجد إيرادات في هذه الفترة
+        </p>
+      )}
     </section>
   );
 }

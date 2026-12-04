@@ -3,8 +3,10 @@ import type { LucideIcon } from "lucide-react";
 interface Props {
   label: string;
   value: string | number;
-  icon: LucideIcon;
+  icon?: LucideIcon;
   revenue?: boolean;
+  /** حجم الخط حسب التصميم: 18 أو 24 بكسل */
+  labelSize?: "sm" | "lg";
 }
 
 export default function StatCard({
@@ -12,12 +14,17 @@ export default function StatCard({
   value,
   icon: Icon,
   revenue,
+  labelSize = "lg",
 }: Props) {
   return (
     <article className="overview-stat">
-      <div className="flex items-center justify-center gap-2">
-        <Icon className="size-5 shrink-0" aria-hidden="true" />
-        <h2 className="text-sm font-bold">{label}</h2>
+      <div className="overview-stat-head">
+        {Icon && (
+          <Icon className="overview-stat-icon" aria-hidden="true" />
+        )}
+        <h2 className={labelSize === "sm" ? "is-sm" : "is-lg"}>
+          {label}
+        </h2>
       </div>
       <strong
         dir="ltr"

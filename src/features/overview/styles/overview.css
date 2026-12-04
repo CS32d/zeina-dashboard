@@ -1,11 +1,21 @@
+/* الرئيسية للأدمن والموظف: القيم من ملفات Figma (الأبعاد على عرض 1440). */
 .admin-overview {
   display: grid;
-  gap: 1.5rem;
+  gap: 2rem;
   width: 100%;
   min-width: 0;
-  max-width: 1200px;
+  max-width: 1264px;
   margin-inline: auto;
-  padding-bottom: 2rem;
+  padding-bottom: 3rem;
+  font-family: var(--font-ui);
+}
+
+.fig-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  font-weight: 700;
+  color: #000223;
+  line-height: 1.2;
 }
 
 .overview-panel {
@@ -19,33 +29,19 @@
 
 .overview-heading {
   font-family: var(--font-display);
-  font-size: 1.6rem;
+  font-size: clamp(1.5rem, 2.2vw, 1.875rem);
   font-weight: 700;
-  margin-bottom: 1rem;
+  color: #000223;
+  line-height: 1.3;
 }
 
-.overview-filter {
+.fig-section-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: end;
-  gap: 1rem;
-}
-
-.overview-filter label {
-  display: grid;
-  gap: .4rem;
-  width: min(100%, 250px);
-  font-size: .85rem;
-  font-weight: 700;
-}
-
-.overview-filter input {
-  width: 100%;
-  min-width: 0;
-  border: 1px solid var(--color-brand);
-  border-radius: 7px;
-  padding: .65rem;
-  background: white;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: 1rem;
 }
 
 .overview-button {
@@ -60,10 +56,105 @@
   background: var(--color-brand-dark);
 }
 
+/* بطاقة بإطار رملي وظل (عمليات اليوم، الحجوزات، الإيرادات) */
+.fig-card {
+  min-width: 0;
+  background: white;
+  border: 3px solid var(--color-sand);
+  border-radius: 25px;
+  box-shadow: 0 4px 4px rgb(0 0 0 / .25);
+  padding: 1.5rem;
+}
+
+.fig-card-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+  color: var(--color-ink);
+  text-align: center;
+  line-height: 1.4;
+}
+
+.fig-card-title.is-start {
+  text-align: start;
+}
+
+/* فلتر التاريخ */
+.fig-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  background: white;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgb(0 0 0 / .1);
+  padding: 1.5rem 2rem;
+  min-height: 110px;
+}
+
+.fig-filter label {
+  display: grid;
+  gap: .35rem;
+  width: min(100%, 300px);
+}
+
+.fig-filter label > span {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #000223;
+}
+
+.fig-date {
+  position: relative;
+}
+
+.fig-date input {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  border: 2px solid var(--color-brand);
+  border-radius: 12px;
+  background: white;
+  padding-inline: 2.6rem .75rem;
+  font-size: .9rem;
+}
+
+.fig-date input[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.fig-date input::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  position: absolute;
+  inset-inline-end: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.fig-date svg {
+  position: absolute;
+  inset-inline-end: .75rem;
+  top: 50%;
+  width: 1.2rem;
+  height: 1.2rem;
+  transform: translateY(-50%);
+  color: var(--color-brand);
+  pointer-events: none;
+}
+
+.fig-filter-error {
+  width: 100%;
+  color: var(--color-danger);
+  font-size: .85rem;
+}
+
+/* بطاقات الأرقام */
 .overview-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .overview-stat {
@@ -71,143 +162,236 @@
   justify-items: center;
   align-content: center;
   text-align: center;
-  gap: .6rem;
-  min-height: 108px;
-  border: 1px solid var(--color-brand);
-  border-radius: 12px 12px 3px 12px;
+  gap: .25rem;
+  min-height: 123px;
+  border: 2px solid var(--color-brand);
+  border-radius: 16px 16px 4px 16px;
   background: white;
-  padding: 1rem;
+  box-shadow: 0 2px 6px rgb(152 184 173 / .12),
+    -3px 3px 0 var(--color-brand-dark);
+  padding: .75rem 1rem;
+  color: #403733;
+}
+
+.overview-stat-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+}
+
+.overview-stat-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  color: var(--color-brand);
+}
+
+.overview-stat h2 {
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.overview-stat h2.is-lg {
+  font-size: clamp(1.05rem, 1.7vw, 1.5rem);
+}
+
+.overview-stat h2.is-sm {
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
 }
 
 .overview-stat strong {
-  font-size: 1.5rem;
+  font-size: 2rem;
+  line-height: 1.2;
+  font-weight: 700;
   overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
 }
 
 .overview-stat .overview-revenue-value {
-  background: var(--color-success);
+  background: #618e6b;
   color: white;
-  border-radius: 5px;
-  padding: .25rem .8rem;
-  font-size: 1.1rem;
+  border-radius: 4px;
+  padding: .1rem .7rem;
+  font-size: .85rem;
+  font-weight: 400;
 }
 
 .overview-grid {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   align-items: stretch;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .overview-chart {
   width: 100%;
-  height: 300px;
+  height: 420px;
   min-width: 0;
+  margin-top: .5rem;
+}
+
+.fig-chart-note {
+  margin-top: .25rem;
+  text-align: center;
+  font-size: .85rem;
+  color: var(--color-muted);
 }
 
 .overview-donut {
-  position: relative;
   width: 100%;
-  height: 220px;
-}
-
-.overview-donut-total {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  font-size: 1.6rem;
-  font-weight: 700;
+  height: 230px;
+  margin-block: 1rem 1.5rem;
 }
 
 .overview-donut-empty {
   display: grid;
   place-items: center;
   text-align: center;
-  min-height: 200px;
+  min-height: 230px;
   color: var(--color-muted);
 }
 
 .overview-legend {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .65rem;
-  font-size: .8rem;
+  gap: 1rem 1.25rem;
+  color: #403733;
+  font-weight: 700;
+  font-size: clamp(1.1rem, 1.9vw, 1.75rem);
 }
 
 .overview-legend > div,
 .overview-breakdown > div {
   display: flex;
   align-items: center;
-  gap: .5rem;
-}
-
-.overview-legend strong,
-.overview-breakdown strong {
-  margin-inline-start: auto;
+  gap: .6rem;
 }
 
 .overview-dot {
   flex-shrink: 0;
-  width: 11px;
-  height: 11px;
+  width: 1.1rem;
+  height: 1.1rem;
   border-radius: 50%;
 }
 
 .overview-total {
   background: var(--color-brand);
-  color: white;
+  color: var(--color-cream);
   border-radius: 8px;
-  padding: .75rem;
+  padding: .85rem;
+  margin-top: 1rem;
   text-align: center;
+  font-size: 1.5rem;
   font-weight: 700;
+  box-shadow: 0 2px 6px rgb(152 184 173 / .12);
   overflow-wrap: anywhere;
 }
 
 .overview-breakdown {
   display: grid;
-  gap: 1rem;
-  margin-top: 1.25rem;
-  font-size: .9rem;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  color: #403733;
+  font-weight: 700;
+  font-size: clamp(1.05rem, 1.7vw, 1.5rem);
 }
 
 .overview-top-items {
   min-width: 0;
 }
 
-.overview-table {
+/* الجداول */
+.fig-table-wrap {
+  border-radius: 12px;
+  background: white;
+}
+
+.fig-table {
   width: 100%;
-  min-width: 300px;
+  min-width: 520px;
   border-collapse: separate;
-  border-spacing: 0 .45rem;
-  font-size: .9rem;
+  border-spacing: 0;
   text-align: center;
 }
 
-.overview-table th {
+.fig-table thead th {
   background: var(--color-brand-soft);
-  padding: .8rem;
+  padding: .9rem .5rem;
+  font-size: .8rem;
   font-weight: 700;
+  color: #101828;
 }
 
-.overview-table td {
-  padding: 1rem .5rem;
-  background: white;
-  border-block: 1px solid var(--color-gold);
-}
-
-.overview-table td:first-child {
-  border-inline-start: 1px solid var(--color-gold);
+.fig-table thead th:first-child {
   border-start-start-radius: 12px;
-  border-end-start-radius: 12px;
 }
 
-.overview-table td:last-child {
-  border-inline-end: 1px solid var(--color-gold);
+.fig-table thead th:last-child {
   border-start-end-radius: 12px;
-  border-end-end-radius: 12px;
+}
+
+.fig-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  font: inherit;
+  color: inherit;
+}
+
+.fig-thumb {
+  width: 53px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.fig-thumb-empty {
+  display: inline-block;
+  background: var(--color-sand);
+}
+
+.fig-item-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+/* صفوف على شكل حبوب بإطار ذهبي */
+.fig-pill-table {
+  border-spacing: 0 .5rem;
+}
+
+.fig-pill-table thead th {
+  background: var(--color-brand-soft);
+}
+
+.fig-pill-table tbody td {
+  height: 70px;
+  padding: .25rem .5rem;
+  background: white;
+  border-block: 2px solid var(--color-gold);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #000;
+}
+
+.fig-pill-table tbody td:first-child {
+  border-inline-start: 2px solid var(--color-gold);
+  border-start-start-radius: 20px;
+  border-end-start-radius: 20px;
+}
+
+.fig-pill-table tbody td:last-child {
+  border-inline-end: 2px solid var(--color-gold);
+  border-start-end-radius: 20px;
+  border-end-end-radius: 20px;
+}
+
+.fig-pill-table .fig-empty td {
+  font-size: .95rem;
+  font-weight: 400;
 }
 
 @media (max-width: 1023px) {
@@ -218,19 +402,26 @@
   .overview-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .overview-chart {
+    height: 320px;
+  }
 }
 
 @media (max-width: 480px) {
   .admin-overview {
-    gap: 1rem;
+    gap: 1.25rem;
   }
 
-  .overview-panel {
+  .fig-card {
     padding: 1rem;
   }
 
-  .overview-filter label,
-  .overview-filter button {
+  .fig-filter {
+    padding: 1rem;
+  }
+
+  .fig-filter label {
     width: 100%;
   }
 
@@ -239,10 +430,14 @@
   }
 
   .overview-stat {
-    padding: .75rem .5rem;
+    padding: .6rem .4rem;
   }
 
   .overview-chart {
-    height: 250px;
+    height: 260px;
+  }
+
+  .fig-pill-table tbody td {
+    font-size: 1rem;
   }
 }

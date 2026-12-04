@@ -1,6 +1,8 @@
 import { Link } from "react-router";
 import { Eye } from "lucide-react";
 import { useVerifications } from "@/hooks/useVerifications";
+import { useSort } from "../useSort";
+import SortTh from "../SortTh";
 import { useAuthStore } from "@/features/auth/store/auth.store";
 
 export default function RecentVerifications() {
@@ -10,7 +12,7 @@ export default function RecentVerifications() {
 
   const query = useVerifications("PENDING", sessionVersion);
 
-  const records = [...(query.data ?? [])]
+  const latest = [...(query.data ?? [])]
     .sort((a, b) => {
       const left = Date.parse(a.createdAt ?? "") || 0;
       const right = Date.parse(b.createdAt ?? "") || 0;
@@ -18,19 +20,20 @@ export default function RecentVerifications() {
     })
     .slice(0, 4);
 
+  const { sorted: records, state, toggle } = useSort(latest, {
+    id: (r) => r.id,
+    user: (r) => r.user.name,
+    date: (r) => Date.parse(r.createdAt ?? "") || 0,
+    status: () => 0,
+  });
+  const th = { state, onToggle: toggle };
+
   return (
     <section className="min-w-0">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="fig-section-head">
         <h2 className="overview-heading">
-          أحدث طلبات توثيق الهوية المعلقة
+          أحدث طلبات التوثيق الهوية
         </h2>
-
-        <Link
-          to="/verification"
-          className="text-sm font-bold text-brand hover:underline"
-        >
-          عرض الكل
-        </Link>
       </div>
 
       {query.isPending ? (
@@ -51,15 +54,17 @@ export default function RecentVerifications() {
           </button>
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-card">
+        <div className="overflow-x-auto fig-table-wrap">
           <table className="employee-verification-table">
             <thead>
               <tr>
-                <th>رقم</th>
-                <th>المستخدم</th>
-                <th>تاريخ الطلب</th>
-                <th>الحالة</th>
-                <th>الإجراء</th>
+                <SortTh label="رقم" sortKey="id" {...th} />
+                <SortTh label="المستخدم" sortKey="user" {...th} />
+                <SortTh label="تاريخ الطلب" sortKey="date" {...th} />
+                <SortTh label="الحالة" sortKey="status" {...th} />
+                <th>
+                  <span className="fig-sort">الاجراء</span>
+                </th>
               </tr>
             </thead>
 

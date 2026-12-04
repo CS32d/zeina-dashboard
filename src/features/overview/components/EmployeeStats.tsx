@@ -1,6 +1,5 @@
 import {
-  ShieldCheck, CalendarDays, Truck,
-  RotateCcw, Clock,
+  CalendarDays, Truck, RotateCw, ScanFace,
 } from "lucide-react";
 import type { EmployeeDashboard } from "@/types/dashboard.types";
 import StatCard from "./StatCard";
@@ -13,29 +12,32 @@ export default function EmployeeStats({
   return (
     <div className="employee-stats">
       <StatCard
-        label="طلبات توثيق الهوية"
+        label="طلبات توثيق هوية"
         value={data.pendingVerifications}
-        icon={ShieldCheck}
+        icon={ScanFace}
+        labelSize="sm"
       />
       <StatCard
         label="حجوزات قيد الانتظار"
         value={data.pendingBookings}
         icon={CalendarDays}
+        labelSize="sm"
       />
       <StatCard
         label="توصيلات اليوم"
         value={data.deliveriesToday}
         icon={Truck}
+        labelSize="sm"
       />
       <StatCard
-        label="إرجاعات اليوم"
+        label="الارجاعات"
         value={data.returnsToday}
-        icon={RotateCcw}
+        icon={RotateCw}
       />
       <StatCard
-        label="مرتجعات متأخرة"
+        label="مرتجعات متاخرة"
         value={data.lateReturns}
-        icon={Clock}
+        icon={RotateCw}
       />
     </div>
   );
