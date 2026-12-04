@@ -15,3 +15,16 @@ export function useAdminDashboard(range: DashboardRange) {
     gcTime: 0,
   });
 }
+
+export function useEmployeeDashboard() {
+  const sessionVersion = useAuthStore(
+    (state) => state.sessionVersion
+  );
+
+  return useQuery({
+    queryKey: ["dashboard", "employee", sessionVersion],
+    queryFn: ({ signal }) => dashboardApi.employee(signal),
+    retry: false,
+    gcTime: 0,
+  });
+}

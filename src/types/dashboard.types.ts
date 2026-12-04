@@ -35,3 +35,27 @@ export const adminDashboardSchema = z.object({
 
 export type AdminDashboard =
   z.infer<typeof adminDashboardSchema>["data"];
+
+export const employeeDashboardSchema = z.object({
+  success: z.literal(true),
+  data: z.object({
+    date: z.string(),
+    pendingBookings: count,
+    deliveriesToday: count,
+    returnsToday: count,
+    lateReturns: count,
+    pendingVerifications: count,
+    lowStock: z.object({
+      threshold: count,
+      items: z.array(z.object({
+        itemId: z.number().int(),
+        name: z.string(),
+        available: count,
+        usable: count,
+      })),
+    }),
+  }),
+});
+
+export type EmployeeDashboard =
+  z.infer<typeof employeeDashboardSchema>["data"];

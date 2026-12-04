@@ -1,3 +1,4 @@
+import EmployeeOverview from "../components/EmployeeOverview";
 import AdminOverview from "../components/AdminOverview";
 import { Link } from "react-router";
 import { CalendarHeart, Package, Shapes, ShieldCheck, Users } from "lucide-react";
@@ -47,7 +48,13 @@ function OverviewShortcuts() {
 export default function OverviewPage() {
   const { user } = useAuth();
 
-  return user?.role === "ADMIN"
-    ? <AdminOverview />
-    : <OverviewShortcuts />;
+  if (user?.role === "ADMIN") {
+    return <AdminOverview />;
+  }
+
+  if (user?.role === "EMPLOYEE") {
+    return <EmployeeOverview />;
+  }
+
+  return <OverviewShortcuts />;
 }
