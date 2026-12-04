@@ -6,8 +6,8 @@ export interface AuthTokens {
 // شكل مؤكد من الخادم الحقيقي
 export interface Session {
   id: number;
-  deviceType: string; // نص User-Agent كامل (مقتطع)
-  ipAddress: string;
+  deviceType: string | null; // نص User-Agent كامل (مقتطع)
+  ipAddress: string | null;
   loginTime: string;
   isCurrent: boolean;
 }

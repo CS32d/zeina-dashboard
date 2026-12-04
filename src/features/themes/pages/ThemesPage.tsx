@@ -1,3 +1,6 @@
+import { Navigate } from "react-router";
+
+/** Themes are the packages: the old /themes route opens the packages page. */
 export default function ThemesPage() {
-  return <h1>Themes Page</h1>;
+  return <Navigate to="/packages" replace />;
 }

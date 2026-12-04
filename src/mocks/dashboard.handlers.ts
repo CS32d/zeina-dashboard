@@ -150,4 +150,18 @@ export const dashboardHandlers = [
       },
     }),
   ),
+
+  // Real sample from GET /dashboard/admin?from=2026-12-01&to=2026-12-31.
+  http.get("/api/dashboard/admin", () =>
+    HttpResponse.json({
+      success: true,
+      data: {
+        range: { from: "2026-12-01", to: "2026-12-31" },
+        revenue: { total: "0.00", byType: { RENT_CHARGE: "0.00", CANCEL_FEE: "0.00", LATE_FEE: "0.00", COMPENSATION: "0.00" } },
+        bookingsByStatus: { PENDING: 0, ACCEPTED: 1, REJECTED: 0, CANCELLED: 0, IN_PROGRESS: 0, RETURNED: 0, COMPLETED: 0 },
+        topItems: [{ itemId: 1, name: "قوس معدني ذهبي", quantity: 1 }],
+        newCustomers: 5,
+      },
+    }),
+  ),
 ];

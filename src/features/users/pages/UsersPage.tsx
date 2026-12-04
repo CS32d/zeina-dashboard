@@ -10,8 +10,10 @@ import {
   EmptyState,
   FilterBar,
   IconButton,
+  Field,
   PageHeader,
   Pagination,
+  Select,
   Spinner,
   StatusBadge,
 } from "@/components/ui";
@@ -26,6 +28,7 @@ import { formatDate } from "@/utils/format";
 import { getErrorMessage } from "@/utils/getErrorMessage";
 import EmployeeFormModal from "../components/EmployeeFormModal";
 import { ROLE_LABELS } from "../userLabels";
+import { USER_SORT_OPTIONS, useUserListSort } from "../useUserListSort";
 
 const PAGE_SIZE = 9;
 
@@ -33,11 +36,15 @@ export default function UsersPage() {
   const navigate = useNavigate();
   const { user: me } = useAuth();
   const filters = useListFilters();
+  const listSort = useUserListSort();
   const { data, isLoading, isError, refetch } = useUsers({
     page: filters.page,
     limit: PAGE_SIZE,
     search: filters.search || undefined,
     isActive: filters.isActive,
+    role: listSort.role || undefined,
+    sortBy: listSort.sortBy,
+    sortOrder: listSort.sortOrder,
   });
   const activate = useActivateUser();
   const deactivate = useDeactivateUser();
@@ -139,6 +146,22 @@ export default function UsersPage() {
           onChange={filters.setSearchInput}
         />
         <StatusFilterSelect value={filters.status} onChange={filters.setStatus} />
+        <Field label="نوع الحساب" htmlFor="role-filter">
+          <Select
+            id="role-filter"
+            value={listSort.role}
+            onChange={(e) => listSort.setRole(e.target.value)}
+            options={[
+              { value: "", label: "الكل" },
+              { value: "CUSTOMER", label: ROLE_LABELS.CUSTOMER },
+              { value: "EMPLOYEE", label: ROLE_LABELS.EMPLOYEE },
+              { value: "ADMIN", label: ROLE_LABELS.ADMIN },
+            ]}
+          />
+        </Field>
+        <Field label="الترتيب" htmlFor="sort-filter">
+          <Select id="sort-filter" value={listSort.sort} onChange={(e) => listSort.setSort(e.target.value)} options={USER_SORT_OPTIONS} />
+        </Field>
       </FilterBar>
 
       {isLoading ? (

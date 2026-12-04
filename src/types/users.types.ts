@@ -24,5 +24,5 @@ export interface UsersQuery {
   role?: Role;
   isActive?: boolean;
   sortBy?: "id" | "name" | "email" | "role" | "createdAt";
-  order?: "ASC" | "DESC";
+  sortOrder?: "asc" | "desc"; // swagger param name
 }

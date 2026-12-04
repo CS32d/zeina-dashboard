@@ -8,7 +8,7 @@ export const useUsers = (params: UsersQuery = {}) =>
   useQuery({ queryKey: [...KEY, "list", params], queryFn: () => usersApi.list(params) });
 
 export const useUser = (id: number) =>
-  useQuery({ queryKey: [...KEY, id], queryFn: () => usersApi.get(id).then((r) => r.data) });
+  useQuery({ queryKey: [...KEY, id], queryFn: () => usersApi.get(id).then((r) => r.data), enabled: id > 0 });
 
 function useInvalidating<TVars>(fn: (v: TVars) => Promise<unknown>) {
   const qc = useQueryClient();

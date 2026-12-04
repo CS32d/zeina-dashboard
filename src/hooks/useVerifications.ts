@@ -64,7 +64,10 @@ async function fetchStatus(status: VerificationStatus, signal?: AbortSignal) {
     }
 
     all.push(...records);
-    if (!response.meta?.hasNextPage) break;
+    // The live API sends only page/limit/total/totalPages here (no hasNextPage).
+    const meta = response.meta as Partial<{ hasNextPage: boolean; page: number; totalPages: number }> | undefined;
+    const more = meta?.hasNextPage ?? (typeof meta?.totalPages === "number" && (meta.page ?? page) < meta.totalPages);
+    if (!more) break;
   }
 
   return all;

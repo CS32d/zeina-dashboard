@@ -6,4 +6,6 @@ export interface EventType {
 }
 export interface EventTypesQuery {
   isActive?: boolean;
+  page?: number;
+  limit?: number;
 }

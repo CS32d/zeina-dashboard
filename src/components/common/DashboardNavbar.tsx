@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Bell, LogOut, Menu, X } from "lucide-react";
+import { Bell, LogOut, Menu, Settings, Warehouse, X } from "lucide-react";
 import { NavLink } from "react-router";
 import { cn } from "@/utils/cn";
 import { useAuth } from "@/features/auth/hooks/useAuth";
@@ -21,6 +21,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: "/packages", label: "الباقات" },
   { to: "/bookings", label: "الحجوزات" },
   { to: "/verification", label: "طلبات التوثيق" },
+  { to: "/customers", label: "العملاء", adminOnly: true },
   { to: "/users", label: "المستخدمون", adminOnly: true },
 ];
 
@@ -97,6 +98,21 @@ export default function DashboardNavbar() {
                   role="menu"
                   className="absolute end-0 top-full z-40 mt-2 w-48 rounded-xl border border-line bg-white p-1 shadow-soft"
                 >
+                  {[
+                    { to: "/inventory", label: "المخزون", Icon: Warehouse },
+                    { to: "/settings", label: "الإعدادات", Icon: Settings },
+                  ].map(({ to, label, Icon }) => (
+                    <NavLink
+                      key={to}
+                      to={to}
+                      role="menuitem"
+                      onClick={() => setMenuOpen(false)}
+                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-brand-soft"
+                    >
+                      <Icon className="size-4" aria-hidden="true" />
+                      {label}
+                    </NavLink>
+                  ))}
                   <button
                     type="button"
                     role="menuitem"
