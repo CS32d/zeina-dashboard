@@ -19,7 +19,7 @@ export default function Select({ options, placeholder, invalid, className, ...re
     <div className="relative">
       <select
         aria-invalid={invalid || undefined}
-        className={cn(controlClass, "h-12 appearance-none pe-4 ps-11", invalid && "!border-danger", className)}
+        className={cn(controlClass, "h-12 lg:max-[1439px]:h-[clamp(2.25rem,5.4vh,2.5rem)] appearance-none pe-4 ps-11", invalid && "!border-danger", className)}
         {...rest}
       >
         {placeholder && (

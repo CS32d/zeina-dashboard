@@ -55,12 +55,12 @@ export default function ImageUpload({ value, onChange, currentUrl }: ImageUpload
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
         className={cn(
-          "relative flex min-h-40 cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl border-2 border-dashed border-[#b6c4dc] bg-white p-4 text-center transition-colors hover:bg-brand-soft/40 focus-within:ring-2 focus-within:ring-brand/30",
+          "relative flex min-h-40 lg:max-[1439px]:min-h-[12vh] cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl border-2 border-dashed border-[#b6c4dc] bg-white p-4 text-center transition-colors hover:bg-brand-soft/40 focus-within:ring-2 focus-within:ring-brand/30",
           dragging && "bg-brand-soft",
         )}
       >
         {shown ? (
-          <img src={shown} alt="معاينة الصورة" className="max-h-44 rounded-xl object-contain" />
+          <img src={shown} alt="معاينة الصورة" className="max-h-44 lg:max-[1439px]:max-h-[10vh] rounded-xl object-contain" />
         ) : (
           <>
             <span className="flex size-14 items-center justify-center rounded-full bg-white text-brand shadow-card">

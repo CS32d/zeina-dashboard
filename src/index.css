@@ -38,6 +38,19 @@
     scroll-behavior: smooth;
   }
 
+  /*
+   * Root scale for laptop screens: every rem (Tailwind spacing, type and
+   * the overview css) follows the viewport. 1440 wide or more stays at the
+   * Figma size (16px). Below that it shrinks with the width and the height
+   * (1366x768 is about 15.2px, 1280x720 about 14.2px) and never goes under
+   * 13px. Under 1024 nothing changes.
+   */
+  @media (min-width: 1024px) {
+    html {
+      font-size: clamp(13px, min(1.1112vw, 2.083vh), 16px);
+    }
+  }
+
   body {
     min-width: 320px;
     min-height: 100vh;

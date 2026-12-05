@@ -56,7 +56,7 @@ export default function DataTable<T>({ columns, rows, rowKey, empty }: DataTable
                 key={c.key}
                 scope="col"
                 aria-sort={sort?.key === c.key ? (sort.dir === 1 ? "ascending" : "descending") : undefined}
-                className={cn("h-[52px] px-3 font-display text-sm font-bold text-ink", c.className)}
+                className={cn("h-[3.25rem] px-3 font-display text-sm font-bold text-ink", c.className)}
               >
                 {c.sortValue ? (
                   <button

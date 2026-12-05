@@ -66,7 +66,7 @@ export default function PackageDetailsPage() {
   }
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-10 lg:max-[1439px]:gap-6">
       <PageHeader title={`تفاصيل ${pkg?.name ?? "الباقة"}`} backTo="/packages" />
 
       {isLoading ? (
@@ -86,13 +86,13 @@ export default function PackageDetailsPage() {
 
             <div className="flex flex-col gap-5 lg:order-2">
               <div className="flex flex-wrap items-center gap-3">
-                <h2 className="font-display text-5xl font-bold">{pkg.name}</h2>
+                <h2 className="font-display text-5xl font-bold lg:max-[1439px]:text-4xl">{pkg.name}</h2>
                 <StatusBadge active={active} />
               </div>
               {pkg.description && <p className="text-lg">{pkg.description}</p>}
               <p className="font-display text-3xl font-bold text-brand">{formatRiyal(pkg.dailyPrice)}</p>
 
-              <section className="min-h-56 rounded-2xl border border-ink bg-white p-4">
+              <section className="min-h-56 lg:max-[1439px]:min-h-[14vh] rounded-2xl border border-ink bg-white p-4">
                 <h3 className="font-display text-2xl">تعليمات التركيب :</h3>
                 <p className="mt-2 whitespace-pre-line text-sm leading-7">
                   {pkg.installationInstructions || "لا توجد تعليمات."}
@@ -134,7 +134,7 @@ export default function PackageDetailsPage() {
             )}
 
             <div className="flex flex-wrap items-center gap-3">
-              <div className="w-64 max-w-full">
+              <div className="w-[min(16rem,100%)]">
                 <Select
                   aria-label="قطعة جديدة"
                   value={toAdd}

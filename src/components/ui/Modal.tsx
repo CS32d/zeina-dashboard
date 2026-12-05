@@ -53,7 +53,7 @@ export default function Modal({ open, onClose, label, children, className, locke
         aria-label={label}
         tabIndex={-1}
         className={cn(
-          "my-auto w-full max-w-[497px] rounded-3xl border-[3px] border-sand bg-white p-6 shadow-soft focus:outline-none sm:p-8",
+          "my-auto w-full max-w-[31.0625rem] rounded-3xl border-[3px] border-sand bg-white p-6 shadow-soft focus:outline-none sm:p-8 lg:max-[1439px]:p-5",
           className,
         )}
       >

@@ -67,6 +67,8 @@ export default function BookingsPage() {
       <PageHeader title="ادارة الحجوزات" />
 
       <FilterBar
+        className="!p-3"
+        gridClassName="sm:max-w-3xl sm:grid-cols-3 sm:gap-3"
         action={
           filtered ? (
             <Button variant="secondary" onClick={() => update({ status: null, from: null, to: null, page: null })}>
@@ -81,13 +83,14 @@ export default function BookingsPage() {
             value={status}
             onChange={(e) => update({ status: e.target.value || null, page: null })}
             options={BOOKING_STATUS_OPTIONS}
+            className="!h-[clamp(2.25rem,5.4vh,2.75rem)] !text-sm"
           />
         </Field>
         <Field label="من تاريخ" htmlFor="booking-from">
-          <Input id="booking-from" type="date" value={from} max={to || undefined} onChange={(e) => update({ from: e.target.value || null, page: null })} />
+          <Input className="!h-[clamp(2.25rem,5.4vh,2.75rem)] !text-sm" id="booking-from" type="date" value={from} max={to || undefined} onChange={(e) => update({ from: e.target.value || null, page: null })} />
         </Field>
         <Field label="إلى تاريخ" htmlFor="booking-to">
-          <Input id="booking-to" type="date" value={to} min={from || undefined} onChange={(e) => update({ to: e.target.value || null, page: null })} />
+          <Input className="!h-[clamp(2.25rem,5.4vh,2.75rem)] !text-sm" id="booking-to" type="date" value={to} min={from || undefined} onChange={(e) => update({ to: e.target.value || null, page: null })} />
         </Field>
       </FilterBar>
 
