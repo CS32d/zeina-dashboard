@@ -65,7 +65,7 @@ export default function LoginPage() {
       <FloralDecor />
 
       <main className="relative z-10 flex flex-1 items-center justify-center px-4 py-10 sm:px-8">
-        <div className="grid w-full max-w-[1000px] overflow-hidden rounded-3xl border-2 border-sand bg-white shadow-soft md:grid-cols-[1fr_1.05fr]">
+        <div className="grid w-full max-w-[62.5rem] overflow-hidden rounded-3xl border-2 border-sand bg-white shadow-soft md:grid-cols-[1fr_1.05fr]">
           <form
             onSubmit={(event) => void handleSubmit(onSubmit)(event)}
             noValidate
@@ -124,7 +124,7 @@ export default function LoginPage() {
             </Button>
           </form>
 
-          <div className="relative hidden min-h-[520px] md:order-2 md:block">
+          <div className="relative hidden min-h-[32.5rem] md:order-2 md:block">
             <img src={showcase} alt="" className="absolute inset-0 size-full object-cover" />
           </div>
         </div>

@@ -14,7 +14,7 @@ export default function ItemDetailsPage() {
   const [editOpen, setEditOpen] = useState(false);
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-10 lg:max-[1439px]:gap-6">
       <PageHeader title={`تفاصيل ${item?.name ?? "القطعة"}`} backTo="/items" />
 
       {isLoading ? (
@@ -30,7 +30,7 @@ export default function ItemDetailsPage() {
           <div className="flex flex-col gap-6 lg:order-2">
             <div>
               <div className="flex flex-wrap items-center gap-3">
-                <h2 className="font-display text-5xl font-bold">{item.name}</h2>
+                <h2 className="font-display text-5xl font-bold lg:max-[1439px]:text-4xl">{item.name}</h2>
                 <StatusBadge active={item.isActive !== false} />
               </div>
               {item.description && <p className="mt-3 text-lg">{item.description}</p>}

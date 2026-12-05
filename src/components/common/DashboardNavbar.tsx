@@ -52,7 +52,7 @@ export default function DashboardNavbar() {
 
   return (
     <header className="relative z-30 px-4 pt-3 sm:px-8 lg:px-24">
-      <div className="mx-auto max-w-[1200px] rounded-[28px] border border-gold bg-cream/95 px-4 py-2.5 shadow-sm backdrop-blur sm:px-6">
+      <div className="mx-auto max-w-[75rem] rounded-[1.75rem] border border-gold bg-cream/95 px-4 py-2.5 shadow-sm backdrop-blur sm:px-6">
         <div className="flex items-center justify-between gap-4">
           <NavLink to="/" aria-label="Events Box">
             <BrandLogo />

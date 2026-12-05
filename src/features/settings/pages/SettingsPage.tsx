@@ -115,7 +115,7 @@ function PasswordCard() {
 
 type Confirming = "others" | "all" | null;
 
-function SessionsCard() {
+function SessionsCard({ wide = true }: { wide?: boolean }) {
   const { data, isLoading, isError, refetch } = useSessions();
   const logoutOne = useLogoutSession();
   const logoutOthers = useLogoutOthers();
@@ -147,7 +147,7 @@ function SessionsCard() {
   }
 
   return (
-    <Card title="الأجهزة والجلسات" className="lg:col-span-2">
+    <Card title="الأجهزة والجلسات" className={wide ? "lg:col-span-2" : undefined}>
       {isLoading ? (
         <Spinner />
       ) : isError ? (
@@ -199,13 +199,18 @@ function SessionsCard() {
 }
 
 export default function SettingsPage() {
+  const { user } = useAuth();
+  // Change password is employee-only in swagger, so the card is hidden for the admin
+  // and the sessions card sits next to the profile card.
+  const isAdmin = user?.role === "ADMIN";
+
   return (
     <div className="flex flex-col gap-6">
       <PageHeader title="الإعدادات" />
       <div className="grid gap-6 lg:grid-cols-2">
         <ProfileCard />
-        <PasswordCard />
-        <SessionsCard />
+        {!isAdmin && <PasswordCard />}
+        <SessionsCard wide={!isAdmin} />
       </div>
     </div>
   );

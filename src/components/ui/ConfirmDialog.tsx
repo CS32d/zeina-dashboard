@@ -24,7 +24,7 @@ export default function ConfirmDialog({
   onClose,
 }: ConfirmDialogProps) {
   return (
-    <Modal open={open} onClose={onClose} label={title} locked={loading} className="max-w-[474px]">
+    <Modal open={open} onClose={onClose} label={title} locked={loading} className="max-w-[29.625rem]">
       <div className="flex flex-col items-center gap-5 text-center">
         {image && <img src={image} alt="" className="h-28 w-auto object-contain" />}
         <h2
