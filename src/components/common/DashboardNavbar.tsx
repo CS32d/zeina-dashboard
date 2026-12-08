@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from "react";
+import { motion, useMotionValue, useReducedMotion, useScroll } from "motion/react";
+import type { MotionValue } from "motion/react";
 import { Bell, LogOut, Menu, Settings, Warehouse, X } from "lucide-react";
 import { NavLink } from "react-router";
 import { cn } from "@/utils/cn";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { Avatar } from "@/components/ui";
+import { useNavbarScroll } from "@/hooks/useNavbarScroll";
 import BrandLogo from "./BrandLogo";
 
 interface NavItem {
@@ -28,11 +31,86 @@ const NAV_ITEMS: NavItem[] = [
 
 const ROLE_LABEL = { ADMIN: "ادمن", EMPLOYEE: "موظف" } as const;
 
+/**
+ * Desktop (lg+): a 2px brand-colored stroke that follows the navbar's bottom
+ * border with scroll progress: from the right edge, around the bottom-right
+ * rounded corner, along the bottom edge (RTL) and around the bottom-left
+ * corner. The SVG covers the border box and the path runs on the border's
+ * centerline, so it sits exactly on the navbar edge at any size.
+ * ResizeObserver redraws it when the navbar changes size, and it lives inside
+ * the navbar so it follows the shrink transform.
+ */
+function ProgressOutline({
+  progress,
+  target,
+}: {
+  progress: MotionValue<number>;
+  target: React.RefObject<HTMLElement | null>;
+}) {
+  const reduceMotion = useReducedMotion();
+  const full = useMotionValue(1);
+  const [box, setBox] = useState({ w: 0, h: 0, r: 0 });
+
+  useEffect(() => {
+    const el = target.current;
+    if (!el) return;
+    const measure = () => {
+      const radius = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
+      setBox({ w: el.offsetWidth, h: el.offsetHeight, r: radius });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [target]);
+
+  const { w, h } = box;
+  if (w < 2 || h < 2) return null;
+  // Border centerline: the 1px border sits 0 to 1px inside the border box.
+  const x0 = 0.5;
+  const x1 = w - 0.5;
+  const y1 = h - 0.5;
+  const r = Math.max(0, Math.min(box.r, h / 2, w / 2) - 0.5);
+  const d = [
+    `M ${x1} ${y1 - r}`,
+    `A ${r} ${r} 0 0 1 ${x1 - r} ${y1}`,
+    `H ${x0 + r}`,
+    `A ${r} ${r} 0 0 1 ${x0} ${y1 - r}`,
+  ].join(" ");
+
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox={`0 0 ${w} ${h}`}
+      className="pointer-events-none absolute -inset-px hidden overflow-visible text-brand lg:block"
+      style={{ width: "calc(100% + 2px)", height: "calc(100% + 2px)" }}
+    >
+      <motion.path
+        d={d}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        strokeLinecap="round"
+        vectorEffect="non-scaling-stroke"
+        style={{ pathLength: reduceMotion ? full : progress }}
+      />
+    </svg>
+  );
+}
+
 export default function DashboardNavbar() {
   const { user, logout, isLoggingOut } = useAuth();
   const [open, setOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const [focusWithin, setFocusWithin] = useState(false);
+  const { scrolled, hidden } = useNavbarScroll();
+  const { scrollYProgress } = useScroll();
+  const reduceMotion = useReducedMotion();
+
+  // Never hide while a menu is open or focus is inside the navbar.
+  const effectiveHidden = hidden && !open && !menuOpen && !focusWithin;
 
   const items = NAV_ITEMS.filter((item) => !item.adminOnly || user?.role === "ADMIN");
 
@@ -52,8 +130,29 @@ export default function DashboardNavbar() {
     );
 
   return (
-    <header className="relative z-30 px-4 pt-3 sm:px-8 lg:px-24">
-      <div className="mx-auto max-w-[75rem] rounded-[1.75rem] border border-gold bg-cream/95 px-4 py-2.5 shadow-sm backdrop-blur sm:px-6">
+    <header className="sticky top-0 z-30 px-4 pt-3 sm:px-8 lg:px-24">
+      <div
+        ref={barRef}
+        onFocusCapture={() => setFocusWithin(true)}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            setFocusWithin(false);
+          }
+        }}
+        style={{
+          // Transforms only: the reserved header height never changes.
+          transform: effectiveHidden
+            ? "translateY(calc(-100% - 1.5rem))"
+            : scrolled
+              ? "scale(0.97)"
+              : "scale(1)",
+        }}
+        className={cn(
+          "relative mx-auto max-w-[75rem] rounded-[1.75rem] border border-gold px-4 py-2.5 shadow-sm backdrop-blur-md sm:px-6",
+          scrolled ? "bg-cream/95" : "bg-cream/75",
+          "transition-[transform,background-color] duration-300 will-change-transform",
+        )}
+      >
         <div className="flex items-center justify-between gap-4">
           <NavLink to="/" aria-label="Events Box">
             <BrandLogo />
@@ -149,7 +248,17 @@ export default function DashboardNavbar() {
             ))}
           </nav>
         )}
+
+        {/* Scroll progress (desktop): follows the navbar's bottom border */}
+        <ProgressOutline progress={scrollYProgress} target={barRef} />
       </div>
+
+      {/* Scroll progress (mobile): thin line at the bottom of the screen, fills right to left */}
+      <motion.span
+        aria-hidden="true"
+        style={{ scaleX: reduceMotion ? 1 : scrollYProgress }}
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-50 h-0.5 origin-right rounded-full bg-brand lg:hidden"
+      />
     </header>
   );
 }
