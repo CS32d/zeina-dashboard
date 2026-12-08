@@ -58,7 +58,7 @@ export default function WalletPage() {
     },
     {
       key: "direction",
-      header: "نوع العملية",
+      header: "الاتجاه",
       cell: (r) => {
         const kind = directionOf(r.type);
         if (!kind) return "-";
@@ -70,7 +70,7 @@ export default function WalletPage() {
                 : "inline-block rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700"
             }
           >
-            {kind === "in" ? "إيداع" : "دفع"}
+            {kind === "in" ? "وارد" : "صادر"}
           </span>
         );
       },
@@ -106,7 +106,7 @@ export default function WalletPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="المحفظة"
+        title="محفظة الشركة"
         actions={
           <Button
             variant="secondary"
@@ -130,19 +130,19 @@ export default function WalletPage() {
         </p>
       ) : (
         <Card className="max-w-md">
-          <h2 className="mb-2 font-display text-xl font-bold">الرصيد المتاح</h2>
+          <h2 className="mb-2 font-display text-xl font-bold">رصيد الشركة المتاح</h2>
           <p dir="ltr" className="text-3xl font-bold text-brand">
             {formatDollar(balance.data?.availableBalance)}
           </p>
         </Card>
       )}
 
-      <Card title="سجل العمليات">
+      <Card title="سجل الحركات المالية">
         <div className="mb-4 max-w-xs">
           <Select
             aria-label="نوع العملية"
             options={TYPE_OPTIONS}
-            placeholder="كل العمليات"
+            placeholder="كل الحركات"
             value={typeFilter}
             onChange={(event) => {
               setTypeFilter(event.target.value);
@@ -161,14 +161,64 @@ export default function WalletPage() {
           </p>
         ) : (
           <>
-            <DataTable
-              columns={columns}
-              rows={rows}
-              rowKey={(r) => r.id}
-              empty={
-                <p className="p-8 text-center text-muted">لا توجد عمليات</p>
-              }
-            />
+            {/* Phone (under md): compact cards. The full table keeps md and up. */}
+            <ul className="overflow-hidden rounded-card bg-white shadow-card md:hidden">
+              {rows.length === 0 && (
+                <li className="p-6 text-center text-muted">لا توجد حركات مالية</li>
+              )}
+              {rows.map((r, index) => {
+                const kind = directionOf(r.type);
+                return (
+                  <li
+                    key={r.id}
+                    className={`space-y-1.5 border-b border-line px-3 py-2.5 last:border-b-0 ${
+                      index % 2 === 0 ? "bg-sand" : "bg-white"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex min-w-0 flex-wrap items-center gap-2">
+                        <span className="min-w-0 break-words text-sm font-bold">
+                          {transactionLabels[r.type] ?? r.type}
+                        </span>
+                        {kind && (
+                          <span
+                            className={
+                              kind === "in"
+                                ? "inline-block rounded-full bg-green-100 px-2 py-0.5 text-xs font-bold text-green-700"
+                                : "inline-block rounded-full bg-red-100 px-2 py-0.5 text-xs font-bold text-red-700"
+                            }
+                          >
+                            {kind === "in" ? "وارد" : "صادر"}
+                          </span>
+                        )}
+                      </div>
+                      <strong
+                        dir="ltr"
+                        className={`shrink-0 text-base ${kind === "out" ? "text-danger" : "text-green-700"}`}
+                      >
+                        {kind === "out" ? "-" : ""}
+                        {formatDollar(Math.abs(toNumber(r.amount)))}
+                      </strong>
+                    </div>
+                    <p className="flex flex-wrap items-center gap-x-3 text-xs text-muted">
+                      <span>رقم {r.id}</span>
+                      {r.bookingId != null && <span>حجز {r.bookingId}</span>}
+                      <span>{formatDate(r.createdAt)}</span>
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="hidden md:block">
+              <DataTable
+                columns={columns}
+                rows={rows}
+                rowKey={(r) => r.id}
+                empty={
+                  <p className="p-8 text-center text-muted">لا توجد حركات مالية</p>
+                }
+              />
+            </div>
             {meta && meta.totalPages > 1 && (
               <div className="mt-4">
                 <Pagination

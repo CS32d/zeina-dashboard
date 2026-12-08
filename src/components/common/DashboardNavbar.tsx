@@ -24,7 +24,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: "/packages", label: "الباقات" },
   { to: "/bookings", label: "الحجوزات" },
   { to: "/verification", label: "طلبات التوثيق" },
-  { to: "/wallet", label: "المحفظة", adminOnly: true },
+  { to: "/wallet", label: "محفظة الشركة", adminOnly: true },
   { to: "/customers", label: "العملاء", adminOnly: true },
   { to: "/users", label: "المستخدمون", adminOnly: true },
 ];
