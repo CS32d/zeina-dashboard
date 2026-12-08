@@ -20,7 +20,6 @@ const NAV_ITEMS: NavItem[] = [
   { to: "/items", label: "قطع الديكور" },
   { to: "/packages", label: "الباقات" },
   { to: "/bookings", label: "الحجوزات" },
-  { to: "/verification", label: "طلبات التوثيق" },
   { to: "/customers", label: "العملاء", adminOnly: true },
   { to: "/users", label: "المستخدمون", adminOnly: true },
 ];

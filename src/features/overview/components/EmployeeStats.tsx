@@ -1,6 +1,4 @@
-import {
-  CalendarDays, Truck, RotateCw, ScanFace,
-} from "lucide-react";
+import { CalendarDays, Truck, RotateCw } from "lucide-react";
 import type { EmployeeDashboard } from "@/types/dashboard.types";
 import StatCard from "./StatCard";
 
@@ -11,12 +9,7 @@ export default function EmployeeStats({
 }) {
   return (
     <div className="employee-stats">
-      <StatCard
-        label="طلبات توثيق هوية"
-        value={data.pendingVerifications}
-        icon={ScanFace}
-        labelSize="sm"
-      />
+
       <StatCard
         label="حجوزات قيد الانتظار"
         value={data.pendingBookings}

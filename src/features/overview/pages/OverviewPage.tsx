@@ -1,14 +1,13 @@
 import EmployeeOverview from "../components/EmployeeOverview";
 import AdminOverview from "../components/AdminOverview";
 import { Link } from "react-router";
-import { CalendarHeart, Package, Shapes, ShieldCheck, Users } from "lucide-react";
+import { CalendarHeart, Package, Shapes, Users } from "lucide-react";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 
 const SECTIONS = [
   { to: "/event-types", label: "أنواع المناسبات", hint: "إضافة المناسبات وتفعيلها", icon: CalendarHeart },
   { to: "/items", label: "قطع الديكور", hint: "المخزون والأسعار والصيانة", icon: Shapes },
   { to: "/packages", label: "الباقات", hint: "باقات الديكور ومحتوياتها", icon: Package },
-  { to: "/verification", label: "طلبات التوثيق", hint: "مراجعة هويات العملاء", icon: ShieldCheck },
   { to: "/users", label: "المستخدمون", hint: "الحسابات والموظفون", icon: Users, adminOnly: true },
 ];
 

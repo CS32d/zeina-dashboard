@@ -1,7 +1,6 @@
 import { useEmployeeDashboard } from "@/hooks/useDashboard";
 import EmployeeStats from "./EmployeeStats";
 import DailyOperations from "./DailyOperations";
-import RecentVerifications from "./RecentVerifications";
 import LowStockTable from "./LowStockTable";
 import "../styles/overview.css";
 import "../styles/employee-overview.css";
@@ -37,7 +36,7 @@ export default function EmployeeOverview() {
           <EmployeeStats data={query.data} />
 
           <div className="overview-grid employee-middle">
-            <RecentVerifications />
+
             <DailyOperations data={query.data} />
           </div>
 

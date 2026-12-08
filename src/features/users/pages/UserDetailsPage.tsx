@@ -1,4 +1,4 @@
-import { useParams, Link } from "react-router";
+import { useParams } from "react-router";
 import { toast } from "sonner";
 
 import { Avatar, Button, Card, EmptyState, PageHeader, Spinner } from "@/components/ui";
@@ -43,12 +43,8 @@ export default function UserDetailsPage() {
     }
   }
 
-  // The user record does not expose verification or wallet data yet. Show them when present.
   const extra = (user ?? {}) as Record<string, unknown>;
-  const verification = typeof extra.verificationStatus === "string" ? extra.verificationStatus : null;
   const balance = typeof extra.walletBalance === "number" || typeof extra.walletBalance === "string" ? String(extra.walletBalance) : null;
-  const verified = verification === "APPROVED";
-  const verificationText = verified ? "تم التوثيق" : verification === "PENDING" ? "قيد المراجعة" : verification === "REJECTED" ? "مرفوض" : "غير متوفر";
   const busy = activate.isPending || deactivate.isPending;
   const isSelf = user?.id === me?.id;
 
@@ -77,7 +73,7 @@ export default function UserDetailsPage() {
             <dl className="mt-6 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
               <Summary label="رقم الهاتف" value={user.phone || "-"} ltr />
               <Summary label="البريد الالكتروني" value={user.email} ltr />
-              <Summary label="حالة التوثيق" value={verificationText} />
+
               <Summary label="تاريخ الانشاء" value={formatDate(user.createdAt)} />
             </dl>
           </Card>
@@ -102,19 +98,7 @@ export default function UserDetailsPage() {
               </Button>
             </Card>
 
-            <Card title="توثيق الهوية">
-              <div className="rounded-2xl bg-brand-soft p-4 text-center">
-                <p className={verified ? "font-display text-2xl font-bold text-success" : "font-display text-2xl font-bold text-taupe"}>
-                  {verified ? "تم توثيق الهوية بنجاح" : verificationText}
-                </p>
-              </div>
-              <Link
-                to="/verification"
-                className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-2xl border border-brand-line bg-brand-soft font-display font-bold hover:bg-[#e8dce0]"
-              >
-                عرض الهوية
-              </Link>
-            </Card>
+
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
