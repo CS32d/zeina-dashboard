@@ -18,6 +18,7 @@ import PackagesPage from "@/features/packages/pages/PackagesPage";
 import PackageDetailsPage from "@/features/packages/pages/PackageDetailsPage";
 import UsersPage from "@/features/users/pages/UsersPage";
 import UserDetailsPage from "@/features/users/pages/UserDetailsPage";
+import WalletPage from "@/features/wallet/pages/WalletPage";
 
 import { ProtectedRoute } from "@/features/auth/components/ProtectedRoute";
 import { useAuthStore } from "@/features/auth/store/auth.store";
@@ -52,6 +53,7 @@ export default function AppRoutes() {
           <Route path="packages/:id" element={<PackageDetailsPage />} />
 
           <Route element={<ProtectedRoute allowedRoles={["ADMIN"]} />}>
+            <Route path="wallet" element={<WalletPage />} />
             <Route path="customers" element={<CustomersPage />} />
             <Route path="users" element={<UsersPage />} />
             <Route path="users/:id" element={<UserDetailsPage />} />

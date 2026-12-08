@@ -7,10 +7,12 @@ interface FilterBarProps {
   /** Primary action ("إضافة"), end side of the row (left in RTL). */
   action?: ReactNode;
   className?: string;
+  /** Overrides the default two-column field grid. */
+  gridClassName?: string;
 }
 
 /** White card that holds the search / status filters and the add button. */
-export default function FilterBar({ children, action, className }: FilterBarProps) {
+export default function FilterBar({ children, action, className, gridClassName }: FilterBarProps) {
   return (
     <div
       className={cn(
@@ -18,7 +20,7 @@ export default function FilterBar({ children, action, className }: FilterBarProp
         className,
       )}
     >
-      <div className="grid flex-1 gap-4 sm:max-w-3xl sm:grid-cols-2">{children}</div>
+      <div className={cn("grid flex-1 gap-4 sm:max-w-3xl sm:grid-cols-2", gridClassName)}>{children}</div>
       {action && <div className="flex sm:pb-0.5">{action}</div>}
     </div>
   );

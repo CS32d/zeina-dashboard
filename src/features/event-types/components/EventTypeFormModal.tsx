@@ -51,7 +51,7 @@ export default function EventTypeFormModal({ open, onClose, eventType }: EventTy
   return (
     <Modal open={open} onClose={onClose} label={title} locked={busy}>
       <form onSubmit={(event) => void handleSubmit(onSubmit)(event)} noValidate className="flex flex-col gap-5">
-        <h2 className="text-center font-display text-4xl font-bold">{title}</h2>
+        <h2 className="text-center font-display text-4xl font-bold lg:max-[1439px]:text-3xl">{title}</h2>
 
         <Field label="اسم المناسبة" htmlFor="event-type-name" error={errors.name?.message}>
           <Input

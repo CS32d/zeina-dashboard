@@ -42,7 +42,7 @@ export default function EmployeeFormModal({ open, onClose }: EmployeeFormModalPr
   return (
     <Modal open={open} onClose={onClose} label="إضافة موظف" locked={create.isPending}>
       <form onSubmit={(e) => void handleSubmit(onSubmit)(e)} noValidate className="flex flex-col gap-5">
-        <h2 className="text-center font-display text-4xl font-bold">إضافة موظف</h2>
+        <h2 className="text-center font-display text-4xl font-bold lg:max-[1439px]:text-3xl">إضافة موظف</h2>
 
         <Field label="اسم" htmlFor="emp-name" error={errors.name?.message}>
           <Input id="emp-name" placeholder="ادخل الاسم" autoComplete="off" invalid={!!errors.name} {...register("name")} />

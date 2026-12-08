@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { CalendarDays } from "lucide-react";
+import Field from "@/components/ui/Field";
+import Input from "@/components/ui/Input";
 import type { DashboardRange } from "@/types/dashboard.types";
 
 interface Props {
@@ -25,39 +26,29 @@ export default function OverviewDateFilter({
 
   return (
     <div className="fig-filter">
-      <label>
-        <span>من تاريخ</span>
-        <div className="fig-date">
-          <input
-            type="date"
-            dir="ltr"
-            value={range.from}
-            max={range.to || undefined}
-            aria-invalid={invalid}
-            onChange={(e) =>
-              change({ ...range, from: e.target.value })
-            }
-          />
-          <CalendarDays aria-hidden="true" />
-        </div>
-      </label>
+      <Field label="من تاريخ" htmlFor="overview-from" className="w-[min(100%,18.75rem)]">
+        <Input
+          id="overview-from"
+          type="date"
+          className="!h-[clamp(2.25rem,5.4vh,2.75rem)] !text-sm"
+          value={range.from}
+          max={range.to || undefined}
+          invalid={invalid}
+          onChange={(e) => change({ ...range, from: e.target.value })}
+        />
+      </Field>
 
-      <label>
-        <span>الى تاريخ</span>
-        <div className="fig-date">
-          <input
-            type="date"
-            dir="ltr"
-            value={range.to}
-            min={range.from || undefined}
-            aria-invalid={invalid}
-            onChange={(e) =>
-              change({ ...range, to: e.target.value })
-            }
-          />
-          <CalendarDays aria-hidden="true" />
-        </div>
-      </label>
+      <Field label="إلى تاريخ" htmlFor="overview-to" className="w-[min(100%,18.75rem)]">
+        <Input
+          id="overview-to"
+          type="date"
+          className="!h-[clamp(2.25rem,5.4vh,2.75rem)] !text-sm"
+          value={range.to}
+          min={range.from || undefined}
+          invalid={invalid}
+          onChange={(e) => change({ ...range, to: e.target.value })}
+        />
+      </Field>
 
       {invalid && (
         <p role="alert" className="fig-filter-error">

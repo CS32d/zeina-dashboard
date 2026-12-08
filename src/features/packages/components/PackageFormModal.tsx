@@ -121,8 +121,8 @@ export default function PackageFormModal({ open, onClose, pkg }: PackageFormModa
 
   return (
     <Modal open={open} onClose={onClose} label={title} locked={busy}>
-      <form onSubmit={(e) => void handleSubmit(onSubmit)(e)} noValidate className="flex flex-col gap-4">
-        <h2 className="text-center font-display text-4xl font-bold">{title}</h2>
+      <form onSubmit={(e) => void handleSubmit(onSubmit)(e)} noValidate className="flex flex-col gap-4 lg:max-[1439px]:gap-2.5">
+        <h2 className="text-center font-display text-4xl font-bold lg:max-[1439px]:text-3xl">{title}</h2>
 
         <Field label="اسم الباقة" htmlFor="pkg-name" error={errors.name?.message}>
           <Input id="pkg-name" placeholder="ادخل الاسم" invalid={!!errors.name} {...register("name")} />

@@ -22,10 +22,10 @@ export default function ImageGallery({ images, alt }: ImageGalleryProps) {
   }
 
   return (
-    <div className="flex flex-col gap-5">
-      <img src={main} alt={alt} className="aspect-[1.03] w-full rounded-2xl object-cover shadow-card" />
+    <div className="flex flex-col gap-5 lg:max-[1439px]:gap-3">
+      <img src={main} alt={alt} className="aspect-[1.03] w-full rounded-2xl object-cover shadow-card lg:max-[1439px]:max-h-[48vh]" />
       {images.length > 1 && (
-        <div className="grid grid-cols-3 gap-4 px-2">
+        <div className="grid grid-cols-3 gap-4 px-2 lg:max-[1439px]:mx-auto lg:max-[1439px]:w-3/4">
           {images.slice(0, 3).map((src, index) => (
             <button
               key={`${src}-${index}`}

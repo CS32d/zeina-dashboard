@@ -13,7 +13,7 @@ export default function DashboardLayout() {
       <FloralDecor />
       <DashboardNavbar />
 
-      <main className="relative z-10 mx-auto w-full max-w-[1368px] flex-1 px-4 pb-8 pt-10 sm:px-8">
+      <main className="relative z-10 mx-auto w-full max-w-[85.5rem] flex-1 px-4 pb-8 pt-10 sm:px-8 lg:max-[1439px]:pb-6 lg:max-[1439px]:pt-6">
         <Outlet />
       </main>
 
