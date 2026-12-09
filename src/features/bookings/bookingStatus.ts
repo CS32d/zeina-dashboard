@@ -1,5 +1,6 @@
 import { isAxiosError } from "axios";
 import type { BookingStatus } from "@/types/bookings.types";
+import { translateBackendMessage } from "@/utils/backendMessage";
 import { getErrorMessage } from "@/utils/getErrorMessage";
 
 export const BOOKING_STATUS_LABELS: Record<BookingStatus, string> = {
@@ -32,12 +33,16 @@ export const BOOKING_STATUS_OPTIONS: { value: "" | BookingStatus; label: string 
 
 export const FULFILLMENT_LABELS = { DELIVERY: "توصيل", SELF_PICKUP: "استلام ذاتي" } as const;
 
-/** getErrorMessage turns every 409 into "already exists"; here a 409 is a status clash, so show the server text. */
+/**
+ * getErrorMessage turns every 409 into "already exists"; here a 409 is a
+ * status clash, so its own sentence wins. It is still English on the wire, so
+ * it goes through the same Arabic translation as every other message.
+ */
 export function getBookingError(error: unknown) {
   if (isAxiosError(error) && error.response?.status === 409) {
     const message: unknown = (error.response.data as { message?: unknown } | undefined)?.message;
-    if (typeof message === "string" && message) return message;
-    return "لا يمكن تنفيذ هذا الإجراء على الحجز بحالته الحالية";
+    const translated = translateBackendMessage(typeof message === "string" ? message : null);
+    return translated ?? "لا يمكن تنفيذ هذا الإجراء على الحجز بحالته الحالية";
   }
   return getErrorMessage(error);
 }

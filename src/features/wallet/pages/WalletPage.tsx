@@ -19,10 +19,12 @@ import { directionOf, transactionLabels } from "../walletPresentation";
 
 const PAGE_SIZE = 10;
 
-const TYPE_OPTIONS = Object.entries(transactionLabels).map(([value, label]) => ({
-  value,
-  label,
-}));
+const TYPE_OPTIONS = Object.entries(transactionLabels).map(
+  ([value, label]) => ({
+    value,
+    label,
+  }),
+);
 
 /**
  * محفظة المستخدم الحالي (أدمن أو موظف): الرصيد المتاح وسجل العمليات فقط،
@@ -49,7 +51,13 @@ export default function WalletPage() {
   }
 
   const columns: Column<WalletTransaction>[] = [
-    { key: "id", header: "رقم", cell: (r) => r.id, sortValue: (r) => r.id, className: "w-20" },
+    {
+      key: "id",
+      header: "رقم",
+      cell: (r) => r.id,
+      sortValue: (r) => r.id,
+      className: "w-20",
+    },
     {
       key: "type",
       header: "الوصف",
@@ -81,7 +89,10 @@ export default function WalletPage() {
       cell: (r) => {
         const kind = directionOf(r.type);
         return (
-          <strong dir="ltr" className={kind === "out" ? "text-danger" : "text-green-700"}>
+          <strong
+            dir="ltr"
+            className={kind === "out" ? "text-danger" : "text-green-700"}
+          >
             {kind === "out" ? "-" : ""}
             {formatDollar(Math.abs(toNumber(r.amount)))}
           </strong>
@@ -130,7 +141,9 @@ export default function WalletPage() {
         </p>
       ) : (
         <Card className="max-w-md">
-          <h2 className="mb-2 font-display text-xl font-bold">رصيد الشركة المتاح</h2>
+          <h2 className="mb-2 font-display text-xl font-bold">
+            رصيد الشركة المتاح
+          </h2>
           <p dir="ltr" className="text-3xl font-bold text-brand">
             {formatDollar(balance.data?.availableBalance)}
           </p>
@@ -164,7 +177,9 @@ export default function WalletPage() {
             {/* Phone (under md): compact cards. The full table keeps md and up. */}
             <ul className="overflow-hidden rounded-card bg-white shadow-card md:hidden">
               {rows.length === 0 && (
-                <li className="p-6 text-center text-muted">لا توجد حركات مالية</li>
+                <li className="p-6 text-center text-muted">
+                  لا توجد حركات مالية
+                </li>
               )}
               {rows.map((r, index) => {
                 const kind = directionOf(r.type);
@@ -215,7 +230,9 @@ export default function WalletPage() {
                 rows={rows}
                 rowKey={(r) => r.id}
                 empty={
-                  <p className="p-8 text-center text-muted">لا توجد حركات مالية</p>
+                  <p className="p-8 text-center text-muted">
+                    لا توجد حركات مالية
+                  </p>
                 }
               />
             </div>

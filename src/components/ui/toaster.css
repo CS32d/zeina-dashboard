@@ -1,0 +1,115 @@
+
+html [data-sonner-toaster] {
+  font-family: var(--font-body);
+}
+
+html [data-sonner-toaster] [data-sonner-toast][data-styled="true"] {
+  width: var(--width);
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  /* Room for the close button, which sits at the inline end. */
+  padding-inline-end: 2.5rem;
+  background: #fff;
+  color: var(--color-ink);
+  border: 1px solid var(--color-line);
+  border-inline-start: 0.25rem solid var(--toast-accent, var(--color-brand));
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-soft);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+/* Icon: a soft disc in the message's own colour. */
+html [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-icon] {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--toast-tint, var(--color-brand-soft));
+  color: var(--toast-accent, var(--color-brand));
+}
+
+html [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-icon] svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+}
+
+html [data-sonner-toaster] [data-sonner-toast] [data-title] {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: inherit;
+  text-align: start;
+}
+
+html [data-sonner-toaster] [data-sonner-toast] [data-description] {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+  text-align: start;
+}
+
+/* Close button: inside the card, brand tinted, never clipped by the edge. */
+html [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-close-button] {
+  inset-block-start: 0.5rem;
+  inset-inline-start: auto;
+  inset-inline-end: 0.5rem;
+  transform: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 1px solid var(--color-brand-line);
+  border-radius: 999px;
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+}
+
+html [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-close-button] svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+/* One accent per message type; the card itself stays white so long Arabic
+   sentences stay readable. */
+html [data-sonner-toaster] [data-sonner-toast][data-type="success"] {
+  --toast-accent: var(--color-success);
+  --toast-tint: var(--color-success-soft);
+}
+
+html [data-sonner-toaster] [data-sonner-toast][data-type="error"] {
+  --toast-accent: var(--color-danger);
+  --toast-tint: var(--color-danger-soft);
+}
+
+html [data-sonner-toaster] [data-sonner-toast][data-type="warning"] {
+  --toast-accent: var(--color-gold);
+  --toast-tint: color-mix(in srgb, var(--color-gold) 20%, #fff);
+}
+
+html [data-sonner-toaster] [data-sonner-toast][data-type="info"],
+html [data-sonner-toaster] [data-sonner-toast][data-type="loading"] {
+  --toast-accent: var(--color-brand);
+  --toast-tint: var(--color-brand-soft);
+}
+
+/* Phones: sonner pins the stack edge to edge with a negative left offset for
+   RTL; keep it inside the viewport and let the card fill the gap. */
+@media (max-width: 600px) {
+  html [data-sonner-toaster][dir="rtl"] {
+    left: var(--mobile-offset-left);
+    right: var(--mobile-offset-right);
+    width: auto;
+  }
+
+  html [data-sonner-toaster] [data-sonner-toast][data-styled="true"] {
+    width: auto;
+    inset-inline: 0;
+  }
+}

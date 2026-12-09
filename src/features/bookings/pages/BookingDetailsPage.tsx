@@ -13,7 +13,7 @@ import {
 import { formatDate, formatDollar, toNumber } from "@/utils/format";
 import partyPopper from "@/assets/dashboard/party-popper.webp";
 import sadBalloon from "@/assets/dashboard/sad-balloon.webp";
-import BookingStatusBadge from "../components/BookingStatusBadge";
+import BookingStatusPath from "../components/BookingStatusPath";
 import InspectModal from "../components/InspectModal";
 import { FULFILLMENT_LABELS, getBookingError } from "../bookingStatus";
 
@@ -53,9 +53,38 @@ export default function BookingDetailsPage() {
         <EmptyState tone="error" title="تعذر تحميل الحجز" action={<Button onClick={() => void refetch()}>إعادة المحاولة</Button>} />
       ) : (
         <>
-          <div className="flex flex-wrap items-center gap-3">
-            <BookingStatusBadge status={b.status} />
-            <span className="text-sm">أُنشئ في {formatDate(b.createdAt)}</span>
+          {/* Status path and the action for the current state, both at the top of the page. */}
+          <div className="flex flex-col gap-5 rounded-3xl bg-white p-5 shadow-soft lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:p-6">
+            <BookingStatusPath booking={b} className="flex-1" />
+            {["PENDING", "ACCEPTED", "IN_PROGRESS", "RETURNED"].includes(b.status) && (
+              <div className="flex flex-col gap-3 sm:flex-row lg:shrink-0">
+                {b.status === "PENDING" && (
+                  <>
+                    <Button className="w-full sm:w-auto" onClick={() => setDialog("accept")}>
+                      قبول الحجز
+                    </Button>
+                    <Button className="w-full sm:w-auto" variant="danger" onClick={() => setDialog("reject")}>
+                      رفض الحجز
+                    </Button>
+                  </>
+                )}
+                {b.status === "ACCEPTED" && (
+                  <Button className="w-full sm:w-auto" onClick={() => setDialog("deliver")}>
+                    تسليم للعميل
+                  </Button>
+                )}
+                {b.status === "IN_PROGRESS" && (
+                  <Button className="w-full sm:w-auto" onClick={() => setDialog("return")}>
+                    تسجيل الإرجاع
+                  </Button>
+                )}
+                {b.status === "RETURNED" && (
+                  <Button className="w-full sm:w-auto" onClick={() => setDialog("inspect")}>
+                    فحص وإغلاق الحجز
+                  </Button>
+                )}
+              </div>
+            )}
           </div>
 
           <div className="flex flex-wrap gap-4">
@@ -125,18 +154,6 @@ export default function BookingDetailsPage() {
               </ul>
             </Card>
           )}
-
-          <div className="flex flex-wrap items-center gap-3">
-            {b.status === "PENDING" && (
-              <>
-                <Button onClick={() => setDialog("accept")}>قبول الحجز</Button>
-                <Button variant="danger" onClick={() => setDialog("reject")}>رفض الحجز</Button>
-              </>
-            )}
-            {b.status === "ACCEPTED" && <Button onClick={() => setDialog("deliver")}>تسليم للعميل</Button>}
-            {b.status === "IN_PROGRESS" && <Button onClick={() => setDialog("return")}>تسجيل الإرجاع</Button>}
-            {b.status === "RETURNED" && <Button onClick={() => setDialog("inspect")}>فحص وإغلاق الحجز</Button>}
-          </div>
 
           <ConfirmDialog
             open={dialog === "accept"}

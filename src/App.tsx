@@ -1,7 +1,6 @@
-import { Toaster } from "sonner";
-
 import AppProviders from "@/app/AppProviders";
 import AuthBootstrap from "@/features/auth/components/AuthBootstrap";
+import Toaster from "@/components/ui/Toaster";
 import AppRoutes from "@/routes/AppRoutes";
 
 export default function App() {
@@ -10,11 +9,7 @@ export default function App() {
       <AuthBootstrap />
       <AppRoutes />
 
-      <Toaster
-        position="top-right"
-        richColors
-        closeButton
-      />
+      <Toaster />
     </AppProviders>
   );
 }

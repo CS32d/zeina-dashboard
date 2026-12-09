@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link, Route, Routes } from "react-router";
+import { Route, Routes, useNavigate } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
 
 import DashboardLayout from "@/layouts/DashboardLayout";
@@ -20,8 +20,29 @@ import UsersPage from "@/features/users/pages/UsersPage";
 import UserDetailsPage from "@/features/users/pages/UserDetailsPage";
 import WalletPage from "@/features/wallet/pages/WalletPage";
 
+import { Button } from "@/components/ui";
 import { ProtectedRoute } from "@/features/auth/components/ProtectedRoute";
 import { useAuthStore } from "@/features/auth/store/auth.store";
+
+/** Unknown link: the same card language as the rest of the dashboard. */
+function NotFoundPage() {
+  const navigate = useNavigate();
+
+  return (
+    <div className="flex min-h-[60vh] items-center justify-center">
+      <div className="flex w-full max-w-[31.0625rem] flex-col items-center gap-4 rounded-3xl border-[3px] border-sand bg-white px-6 py-12 text-center shadow-soft">
+        <p className="font-display text-7xl font-bold leading-none text-brand">404</p>
+        <h1 className="font-display text-3xl font-bold text-ink">الصفحة غير موجودة</h1>
+        <p className="max-w-sm text-sm text-muted">
+          الرابط الذي فتحته غير صحيح أو أن الصفحة نُقلت. يمكنك العودة إلى الرئيسية ومتابعة العمل من هناك.
+        </p>
+        <Button className="mt-2" onClick={() => void navigate("/")}>
+          العودة إلى الرئيسية
+        </Button>
+      </div>
+    </div>
+  );
+}
 
 export default function AppRoutes() {
   const queryClient = useQueryClient();
@@ -59,18 +80,7 @@ export default function AppRoutes() {
             <Route path="users/:id" element={<UserDetailsPage />} />
           </Route>
 
-          <Route
-            path="*"
-            element={
-              <div className="flex min-h-dvh flex-col items-center justify-center gap-4">
-                <h1 className="text-6xl font-bold">404</h1>
-                <p>Page not found</p>
-                <Link to="/" className="underline">
-                  Back to dashboard
-                </Link>
-              </div>
-            }
-          />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Route>
     </Routes>
